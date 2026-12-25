@@ -119,7 +119,7 @@ input,select,textarea{font:inherit;color:inherit}
   color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.35);
 }
 .hero-copy p{
-  font-family:var(--serif);font-size:16px;line-height:1.55;color:rgba(255,255,255,.84);
+  font-family:var(--serif);font-size:16px;line-height:1.55;color:rgba(255,255,255,.86);
   max-width:46ch;margin-bottom:18px;
 }
 .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -546,7 +546,7 @@ function money(n){ const c=CUR[curCur]||CUR.CAD, v=Number(n)*c.rate; if(curCur==
 function baseMoney(n){ return 'CA$'+Number(n).toFixed(2); }
 function delLine(){ const d=DEL[curCountry]||DEL.def; return '🇨🇦 Proudly Canadian · Ships from '+CFG.shipsFrom+' · '+d.a+'–'+d.b+' business days to '+d.n; }
 
-const K='pado_final_cad_v10_';
+const K='pado_final_cad_v11_';
 const store={ get(k,fb){ try{ const v=localStorage.getItem(K+k); return v?JSON.parse(v):fb; }catch(e){ return fb; } }, set(k,v){ try{ localStorage.setItem(K+k,JSON.stringify(v)); return true; }catch(e){ return false; } } };
 
 const SWATCH={'Matte Black':'#1C1C1E','Black':'#1C1C1E','Charcoal':'#3A3A3C','Espresso':'#3B2A21','Cognac':'#8A5A2B','Tan':'#B98B54','Camel':'#C4A176','Cream':'#E8DFCF','Oxblood':'#5A1E1E','Brown':'#6B4428'};
@@ -559,7 +559,7 @@ let loadingCloud=true, cloudError='', adminAuthed=false;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return Math.abs(h); }
-let tT; function toast(m){ const t=$('#toast'); if(!t)return; t.textContent=m; t.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('on'),2600); }
+let tT; function toast(m){ const t=$('#toast'); if(!t)return; t.textContent=m; t.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('on'),2800); }
 function toneOf(p,v=0){ const c=(p.colors&&p.colors[v%p.colors.length])||'Matte Black'; return LEATHER[c]||LEATHER['Matte Black']; }
 
 function fromProdRow(r){ return { id:String(r.id), title:r.title||'', category:r.category||'Wallet', gender:r.gender||'Men', price:Number(r.price)||0, compareAt:r.compare_at!=null?Number(r.compare_at):null, stock:Number(r.stock)||0, leather:r.leather||'Full-Grain', badge:r.badge||'', colors:Array.isArray(r.colors)?r.colors:[], sizes:Array.isArray(r.sizes)?r.sizes.map(Number):[], desc:r.description||'', bestseller:!!r.bestseller, hidden:!!r.hidden, imgs:Array.isArray(r.imgs)?r.imgs:[], img:null, rating:4.9, reviews:0 }; }
@@ -577,79 +577,53 @@ async function loadCloud(){
   loadingCloud=false; render(false);
 }
 
-/* Rich default Hero image SVG (large editorial leather showcase) */
 function heroSVG(){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
     <defs>
       <radialGradient id="hbg" cx="55%" cy="42%" r="72%">
-        <stop offset="0%" stop-color="#3A3027"/>
-        <stop offset="48%" stop-color="#1E1A16"/>
-        <stop offset="100%" stop-color="#0D0C0A"/>
+        <stop offset="0%" stop-color="#3A3027"/><stop offset="48%" stop-color="#1E1A16"/><stop offset="100%" stop-color="#0D0C0A"/>
       </radialGradient>
       <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#B88A54"/>
-        <stop offset="55%" stop-color="#7C5730"/>
-        <stop offset="100%" stop-color="#3E2A15"/>
+        <stop offset="0%" stop-color="#B88A54"/><stop offset="55%" stop-color="#7C5730"/><stop offset="100%" stop-color="#3E2A15"/>
       </linearGradient>
       <linearGradient id="beltBrown" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#C98A4E"/>
-        <stop offset="48%" stop-color="#844F24"/>
-        <stop offset="100%" stop-color="#3C2210"/>
+        <stop offset="0%" stop-color="#C98A4E"/><stop offset="48%" stop-color="#844F24"/><stop offset="100%" stop-color="#3C2210"/>
       </linearGradient>
       <linearGradient id="beltTan" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#E2B980"/>
-        <stop offset="50%" stop-color="#B5834C"/>
-        <stop offset="100%" stop-color="#6B4824"/>
+        <stop offset="0%" stop-color="#E2B980"/><stop offset="50%" stop-color="#B5834C"/><stop offset="100%" stop-color="#6B4824"/>
       </linearGradient>
       <linearGradient id="beltBlack" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#57514B"/>
-        <stop offset="50%" stop-color="#282522"/>
-        <stop offset="100%" stop-color="#0F0E0D"/>
+        <stop offset="0%" stop-color="#57514B"/><stop offset="50%" stop-color="#282522"/><stop offset="100%" stop-color="#0F0E0D"/>
       </linearGradient>
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F2E2BF"/>
-        <stop offset="50%" stop-color="#D4B67E"/>
-        <stop offset="100%" stop-color="#8F7243"/>
+        <stop offset="0%" stop-color="#F2E2BF"/><stop offset="50%" stop-color="#D4B67E"/><stop offset="100%" stop-color="#8F7243"/>
       </linearGradient>
-      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".55"/>
-      </filter>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".55"/></filter>
     </defs>
     <rect width="1600" height="900" fill="url(#hbg)"/>
-    <!-- subtle warm spotlight -->
     <ellipse cx="920" cy="360" rx="620" ry="340" fill="rgba(214,178,120,.13)"/>
-    <!-- left pedestal -->
     <rect x="130" y="560" width="520" height="260" rx="18" fill="url(#wood)"/>
-    <ellipse cx="390" cy="560" rx="260" ry="46" fill="#C7965D"/>
-    <ellipse cx="390" cy="560" rx="238" ry="36" fill="#9B6E3C"/>
-    <!-- right tall pedestal -->
+    <ellipse cx="390" cy="560" rx="260" ry="46" fill="#C7965D"/><ellipse cx="390" cy="560" rx="238" ry="36" fill="#9B6E3C"/>
     <rect x="880" y="390" width="560" height="430" rx="18" fill="url(#wood)"/>
-    <ellipse cx="1160" cy="390" rx="280" ry="48" fill="#C7965D"/>
-    <ellipse cx="1160" cy="390" rx="256" ry="38" fill="#9B6E3C"/>
-    <!-- stacked coiled brown belt on left -->
+    <ellipse cx="1160" cy="390" rx="280" ry="48" fill="#C7965D"/><ellipse cx="1160" cy="390" rx="256" ry="38" fill="#9B6E3C"/>
     <g filter="url(#soft)" transform="translate(390,490)">
       <ellipse cx="0" cy="80" rx="215" ry="34" fill="rgba(0,0,0,.5)"/>
       <path d="M-180,56 C-192,10 -142,-52 -62,-60 C36,-70 140,-34 182,18 C216,58 176,96 92,102 C8,108 -162,112 -180,56 Z" fill="url(#beltBrown)" stroke="rgba(0,0,0,.4)" stroke-width="2"/>
       <path d="M-140,28 C-150,-8 -104,-46 -40,-50 C42,-55 124,-20 152,18" fill="none" stroke="#E8C692" stroke-width="2" stroke-dasharray="7 6"/>
-      <rect x="-192" y="16" width="64" height="82" rx="12" fill="none" stroke="url(#gold)" stroke-width="10"/>
-      <line x1="-160" y1="24" x2="-160" y2="90" stroke="url(#gold)" stroke-width="6"/>
+      <rect x="-192" y="16" width="64" height="82" rx="12" fill="none" stroke="url(#gold)" stroke-width="10"/><line x1="-160" y1="24" x2="-160" y2="90" stroke="url(#gold)" stroke-width="6"/>
     </g>
-    <!-- tan belt on right pedestal -->
     <g filter="url(#soft)" transform="translate(1160,300)">
       <ellipse cx="0" cy="76" rx="200" ry="32" fill="rgba(0,0,0,.48)"/>
       <path d="M-168,52 C-178,8 -132,-48 -58,-55 C34,-64 130,-30 170,18 C200,54 164,90 86,95 C8,100 -150,104 -168,52 Z" fill="url(#beltTan)" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
       <path d="M-128,26 C-138,-8 -96,-42 -36,-46 C38,-50 114,-18 140,18" fill="none" stroke="#FFF5E0" stroke-width="2" stroke-dasharray="7 6"/>
       <rect x="-180" y="14" width="60" height="78" rx="11" fill="none" stroke="url(#gold)" stroke-width="9.5"/>
     </g>
-    <!-- black belt front right -->
     <g filter="url(#soft)" transform="translate(1080,560)">
       <ellipse cx="0" cy="86" rx="230" ry="36" fill="rgba(0,0,0,.58)"/>
       <path d="M-192,60 C-204,12 -150,-54 -66,-62 C38,-72 148,-34 194,20 C228,62 184,102 98,108 C10,114 -172,118 -192,60 Z" fill="url(#beltBlack)" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
       <path d="M-150,30 C-160,-8 -112,-48 -42,-52 C44,-58 132,-20 162,20" fill="none" stroke="#9C9386" stroke-width="2" stroke-dasharray="7 6"/>
-      <rect x="-206" y="18" width="68" height="86" rx="12" fill="none" stroke="url(#gold)" stroke-width="10"/>
-      <line x1="-172" y1="26" x2="-172" y2="96" stroke="url(#gold)" stroke-width="6"/>
+      <rect x="-206" y="18" width="68" height="86" rx="12" fill="none" stroke="url(#gold)" stroke-width="10"/><line x1="-172" y1="26" x2="-172" y2="96" stroke="url(#gold)" stroke-width="6"/>
     </g>
-    <!-- subtle brand watermark -->
     <text x="1530" y="850" text-anchor="end" font-family="Manrope,Arial,sans-serif" font-size="18" letter-spacing="14" fill="#C9B28A" opacity=".65">PADO</text>
   </svg>`;
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -706,7 +680,6 @@ function cardHTML(p){
   return '<article class="pcard"><div class="pmedia"><a class="plink" href="#/product/'+p.id+'"></a><img class="ifront" src="'+imgFor(p,0)+'" alt="'+esc(p.title)+'" loading="lazy"><img class="iback" src="'+imgFor(p,1)+'" alt="" loading="lazy">'+badge+(out?'':'<button class="pquick" data-act="quick-add" data-id="'+p.id+'">Quick Add</button>')+'</div><a class="pinfo" href="#/product/'+p.id+'"><p class="pname">'+esc(p.title)+'</p><p class="psub">'+esc(p.leather)+' · '+esc(p.gender)+'</p><div class="prow"><span class="pprice">'+money(p.price)+'</span>'+(hasC?'<span class="pwas">'+money(p.compareAt)+'</span>':'')+'</div><div class="pdots">'+dots+'</div><div class="pstars">★★★★★ <span>('+(p.reviews||0)+')</span></div></a></article>';
 }
 
-/* ================= HOME WITH BIG HERO PICTURE ================= */
 function viewHome(){
   const list=products.filter(p=>!p.hidden);
   const best=(list.filter(p=>p.bestseller).length?list.filter(p=>p.bestseller):list).slice(0,8);
@@ -719,7 +692,6 @@ function viewHome(){
   else grid='<div style="text-align:center;padding:48px 20px;background:#FCFBF8;border:1px dashed var(--line);border-radius:18px;grid-column:1/-1"><p style="font-family:var(--serif);font-size:17px;color:var(--muted)">New Collection Launching Soon</p></div>';
 
   return ''+
-  /* BIG FRONT & CENTER HERO SHOWCASE */
   '<div class="hero-wrap">'+
     '<section class="hero-stage">'+
       '<img class="hero-img" src="'+heroImgSrc+'" alt="PADO Full-Grain Leather Wallets and Belts">'+
@@ -910,7 +882,7 @@ function viewCheckout(){
     const p=products.find(x=>x.id===c.id); if(!p) return;
     slines+='<div class="sline"><img src="'+imgFor(p,0)+'" alt=""><div style="flex:1"><p style="font-weight:600">'+esc(p.title)+'</p><p style="color:var(--muted);margin-top:2px">'+esc(c.color)+(c.size?' · Size '+esc(c.size):'')+' · Qty '+c.qty+'</p>'+(c.stamp?'<p style="color:var(--acc);font-weight:700;margin-top:2px">Stamped: '+esc(c.stamp)+'</p>':'')+'</div><span>'+money(p.price*c.qty)+'</span></div>';
   });
-  return '<div class="wrap"><div class="chead" style="text-align:left;padding-left:0;padding-right:0"><h1>Secure Checkout</h1><p>Fast, simple, protected. Questions? Call '+CFG.phone+'</p></div>'+
+  return '<div class="wrap"><div class="chead" style="text-align:left;padding-left:0;padding-right:0"><h1>Secure Checkout</h1><p>Fast, simple, protected. Pay securely via Square. Questions? Call '+CFG.phone+'</p></div>'+
     '<div class="cgrid2" style="padding-bottom:64px">'+
       '<form data-form="checkout" class="fcard2">'+
         '<h3>Contact</h3><div class="frow2">'+
@@ -933,8 +905,8 @@ function viewCheckout(){
             '<option value="DE">Germany</option><option value="FR">France</option>'+
             '<option value="SG">Singapore</option><option value="JP">Japan</option><option value="CH">Switzerland</option>'+
           '</select></label></div>'+
-        '<button type="submit" class="btn b-dark b-blk" style="margin-top:8px">Place Order · '+money(sub+ship)+'</button>'+
-        '<p class="hint" style="text-align:center;margin-top:8px">Order saves securely to cloud database.</p>'+
+        '<button type="submit" class="btn b-dark b-blk" style="margin-top:8px">Pay Securely · '+money(sub+ship)+' → Square</button>'+
+        '<p class="hint" style="text-align:center;margin-top:8px">You will be redirected to Square\'s secure hosted checkout. Visa, Mastercard, Amex & Apple Pay accepted.</p>'+
       '</form>'+
       '<aside class="sumcard"><h3 style="font-family:var(--f2);font-size:16px;margin-bottom:10px">Order Summary</h3>'+slines+
         '<div class="trow" style="margin-top:8px"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
@@ -951,7 +923,7 @@ function viewConfirm(){
   return '<div class="wrap" style="text-align:center;max-width:540px;margin:0 auto;padding:64px 0">'+
     '<div style="width:56px;height:56px;border-radius:50%;background:#E8F5E4;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">✓</div>'+
     '<h1 class="h2">Order Confirmed</h1>'+
-    '<p style="color:var(--muted);margin-bottom:14px">Order <b>'+esc(o.id)+'</b> received. Confirmation sent to '+esc(o.customer.email)+'.</p>'+
+    (o?'<p style="color:var(--muted);margin-bottom:14px">Order <b>'+esc(o.id)+'</b> received. Confirmation sent to '+esc(o.customer.email)+'.</p>':'<p style="color:var(--muted);margin-bottom:14px">Thank you for your order! Payment received via Square. We will dispatch from Saskatoon within 1–2 business days.</p>')+
     '<p style="font-size:12px;font-weight:600;margin-bottom:20px">📦 '+delLine()+' · 📞 '+CFG.phone+'</p>'+
     '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="#/collection" class="btn b-dark b-sm">Continue Shopping</a></div></div>';
 }
@@ -1015,7 +987,7 @@ function viewAdmin(){
   }
   else if(adminTab==='orders'){
     if(loadingCloud) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><p style="color:var(--muted)">Loading orders from cloud...</p></div>';
-    else if(!orders.length) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><h3>No orders yet</h3><p style="color:var(--muted);font-size:13px">Orders placed on padoshop.com will appear here in real time.</p></div>';
+    else if(!orders.length) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><h3>No orders yet</h3><p style="color:var(--muted);font-size:13px">Square payments are tracked in your Square Dashboard. Local Supabase orders will appear here if logged.</p></div>';
     else {
       body=orders.map(o=>{
         let items='';
@@ -1110,12 +1082,18 @@ function render(scroll){
   const parts=raw.split('?'); const path=parts[0], qs=parts[1]||'';
   const params=new URLSearchParams(qs);
   const app=$('#app'); if(!app) return;
+
+  if(path==='/order-success' || path==='/checkout-success'){
+    cart=[]; store.set('cart',[]); renderCart();
+  }
   if(path!=='/checkout') lastOrder=null;
+
   try{
     if(path==='/') app.innerHTML=viewHome();
     else if(path==='/collection') app.innerHTML=viewCollection(params);
     else if(path.indexOf('/product/')===0) app.innerHTML=viewProduct(path.split('/')[2]);
     else if(path==='/checkout') app.innerHTML=viewCheckout();
+    else if(path==='/order-success' || path==='/checkout-success') app.innerHTML=viewConfirm();
     else if(path==='/admin') app.innerHTML=viewAdmin();
     else app.innerHTML=viewHome();
   }catch(err){
@@ -1181,27 +1159,60 @@ document.addEventListener('change', function(e){
   const f=e.target.closest('[data-filter]'); if(f) setFilter(f.dataset.filter,f.value);
   if(e.target.id==='cursel'){ curCur=e.target.value; store.set('cur',curCur); store.set('curManual',true); renderCart(); render(false); toast('Currency: '+curCur); }
 });
+
 document.addEventListener('submit', async function(e){
   const form=e.target.closest('[data-form]'); if(!form) return;
   e.preventDefault();
+
   if(form.dataset.form==='news'){ form.reset(); toast('Welcome to PADO'); return; }
+
   if(form.dataset.form==='checkout'){
-    const sub=subtotal(), ship=sub>=CFG.freeAt?0:CFG.flatShip;
-    const selCountry=$('#co-country').value;
-    const order={
-      id:'PD-'+Date.now().toString().slice(-6), date:new Date().toISOString(), status:'New',
-      currency:curCur, country:selCountry,
-      customer:{name:$('#co-first').value+' '+$('#co-last').value,email:$('#co-email').value,phone:$('#co-phone').value},
-      address:{line:$('#co-address').value,city:$('#co-city').value,postal:$('#co-postal').value,country:selCountry},
-      items:cart.map(function(c){ const p=products.find(x=>x.id===c.id); return {id:c.id,title:p?p.title:'Unknown',price:p?p.price:0,qty:c.qty,color:c.color,size:c.size,stamp:c.stamp}; }),
-      subtotal:sub, shipping:ship, total:sub+ship
-    };
+    if(!cart.length){ toast('Your bag is empty'); return; }
+
     try{
-      toast('Placing order...');
-      await sbPost('orders', toOrderRow(order), 'return=representation');
-      for(const c of cart){ const p=products.find(x=>x.id===c.id); if(p) await sbPatch('products','id=eq.'+encodeURIComponent(p.id),{stock:Math.max(0,p.stock-c.qty)}); }
-      cart=[]; store.set('cart',cart); lastOrder=order; render(false); toast('Order placed & saved to cloud');
-    }catch(err){ console.error(err); toast('Order failed: '+err.message); }
+      toast('Redirecting to secure Square checkout...');
+
+      const r = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cart.map(c => {
+            const p = products.find(x => x.id === c.id);
+            return {
+              title: p ? p.title : 'PADO Item',
+              price: p ? p.price : 0,
+              qty: c.qty,
+              color: c.color,
+              size: c.size,
+              stamp: c.stamp
+            };
+          }),
+          customer: {
+            name: $('#co-first').value + ' ' + $('#co-last').value,
+            email: $('#co-email').value,
+            phone: $('#co-phone').value
+          },
+          address: {
+            line: $('#co-address').value,
+            city: $('#co-city').value,
+            postal: $('#co-postal').value,
+            country: $('#co-country').value
+          }
+        })
+      });
+
+      const data = await r.json();
+
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        console.error('Square checkout error:', data);
+        toast('Payment error: ' + (data.message || data.error || 'Square config issue'));
+      }
+    } catch(err){
+      console.error(err);
+      toast('Payment connection failed. Check /api/checkout');
+    }
   }
 });
 
