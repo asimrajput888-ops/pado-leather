@@ -594,6 +594,13 @@ async function loadCloud(){
     const [pr,or,st] = await Promise.all([ sbGet('products','select=*&order=created_at.desc'), sbGet('orders','select=*&order=created_at.desc'), sbGet('settings','select=*&id=eq.1') ]);
     products=(pr||[]).map(fromProdRow); orders=(or||[]).map(fromOrderRow);
     settings.heroImg=(st&&st[0]&&st[0].hero_img)?st[0].hero_img:null;
+    const s0=(st&&st[0])?st[0]:{};
+settings.heroImg=s0.hero_img||null;
+settings.catMenWallet=s0.cat_men_wallet||null;
+settings.catWomenWallet=s0.cat_women_wallet||null;
+settings.catMenBelt=s0.cat_men_belt||null;
+settings.catWomenBelt=s0.cat_women_belt||null;
+settings.craftImg=s0.craft_img||null;
   }catch(err){ console.error(err); cloudError=err.message||'Cloud connection failed'; }
   loadingCloud=false; render(false);
 }
