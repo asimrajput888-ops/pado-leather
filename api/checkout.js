@@ -1,12 +1,14 @@
-// api/checkout.js — PADO Stripe Checkout (Country-based shipping + Address Collection)
+// api/checkout.js - PADO Stripe Checkout (Country-based Shipping + New Stripe API)
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   try {
-    const body = req.body || {};
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const items = Array.isArray(body.items) ? body.items : [];
+
     if (!items.length) {
       return res.status(400).json({ error: 'Cart empty' });
     }
@@ -14,155 +16,135 @@ export default async function handler(req, res) {
     const secretKey = (process.env.STRIPE_SECRET_KEY || '').trim();
     if (!secretKey) {
       return res.status(500).json({
-        error: 'Config issue: STRIPE_SECRET_KEY Vercel Environment Variables mein missing hai.'
+        error: 'Config issue: STRIPE_SECRET_KEY missing in Vercel Environment Variables'
       });
     }
 
     // Server-side subtotal recalculation
     let subtotal = 0;
     const cleanItems = [];
+
     for (const it of items) {
       const price = Number(it.price) || 0;
       const qty = Math.max(1, Math.floor(Number(it.qty) || 1));
       if (price < 0) continue;
+
+      const title = String(it.title || 'PADO Leather Item').trim();
+      const color = String(it.color || '').trim();
+      const size = it.size != null ? String(it.size).trim() : '';
+      const stamp = String(it.stamp || '').trim().toUpperCase();
+
       subtotal += price * qty;
-      cleanItems.push({
-        title: String(it.title || 'PADO Item').slice(0, 250),
-        price,
-        qty,
-        color: String(it.color || '').slice(0, 100),
-        size: it.size != null ? String(it.size).slice(0, 50) : '',
-        stamp: String(it.stamp || '').slice(0, 10)
-      });
+      cleanItems.push({ title, price, qty, color, size, stamp });
     }
+
     if (!cleanItems.length) {
       return res.status(400).json({ error: 'No valid items in cart' });
     }
 
-    const customer = body.customer || {};
-    const email = String(customer.email || body.email || '').trim();
-    const firstName = String(customer.firstName || body.firstName || '').trim();
-    const lastName = String(customer.lastName || body.lastName || '').trim();
-    const phone = String(customer.phone || body.phone || '').trim();
-    const country = String(body.country || (body.address && body.address.country) || 'SK').toUpperCase();
-    const addressLine = String((body.address && body.address.line) || body.address || '').trim();
-    const city = String((body.address && body.address.city) || body.city || '').trim();
-    const postal = String((body.address && body.address.postal) || body.postal || '').trim();
+    // Country & shipping calculation (matches storefront CAD logic)
+    const rawCountry = (
+      body.country ||
+      (body.address && body.address.country) ||
+      (body.customer && body.customer.country) ||
+      'SK'
+    ).toString().toUpperCase();
 
-    // Country-based shipping tiers (CAD)
-    function getShipping(sub, c) {
-      let flat = 30, freeAt = 179, label = 'International', minD = 7, maxD = 15;
-      if (c === 'SK') {
-        flat = 10; freeAt = 99; label = 'Saskatchewan'; minD = 1; maxD = 3;
-      } else if (['YT', 'NT', 'NU'].includes(c)) {
-        flat = 20; freeAt = 129; label = 'Canadian Territories'; minD = 5; maxD = 10;
-      } else if (['AB', 'MB', 'BC', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'CA'].includes(c)) {
-        flat = 13; freeAt = 99; label = 'Canada'; minD = 2; maxD = 7;
-      } else if (c === 'US') {
-        flat = 17; freeAt = 129; label = 'United States'; minD = 5; maxD = 8;
-      }
-      const isFree = sub >= freeAt;
-      return {
-        cost: isFree ? 0 : flat,
-        flat,
-        freeAt,
-        label,
-        isFree,
-        minD,
-        maxD
-      };
+    let flat = 30;
+    let freeAt = 179;
+    let label = 'International';
+
+    if (rawCountry === 'SK') {
+      flat = 10; freeAt = 99; label = 'Saskatchewan';
+    } else if (['YT', 'NT', 'NU'].includes(rawCountry)) {
+      flat = 20; freeAt = 129; label = 'Canadian Territories';
+    } else if (['AB', 'MB', 'BC', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'CA'].includes(rawCountry)) {
+      flat = 13; freeAt = 99; label = 'Canada';
+    } else if (rawCountry === 'US') {
+      flat = 17; freeAt = 129; label = 'United States';
     }
 
-    const shipInfo = getShipping(subtotal, country);
-    const shippingCost = shipInfo.cost;
+    const shipping = subtotal >= freeAt ? 0 : flat;
 
-    // Redirect URLs (works on padoshop.com and vercel preview)
-    const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.padoshop.com';
-    const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-    const origin = `${proto}://${host}`;
-    const successUrl = `${origin}/#/order-success?session_id={CHECKOUT_SESSION_ID}`;
-    const cancelUrl = `${origin}/#/checkout`;
+    // Base URL for Stripe redirects (supports hash routing #/ )
+    const origin =
+      (req.headers.origin && String(req.headers.origin)) ||
+      (req.headers.host ? `https://${req.headers.host}` : '') ||
+      process.env.SITE_URL ||
+      'https://pado-leather.vercel.app';
+
+    const baseUrl = origin.replace(/\/+$/, '');
+    const successUrl = `${baseUrl}/?paid=1&session_id={CHECKOUT_SESSION_ID}#/`;
+    const cancelUrl = `${baseUrl}/#/checkout`;
 
     // Build Stripe Checkout Session params
     const params = new URLSearchParams();
     params.append('mode', 'payment');
     params.append('success_url', successUrl);
     params.append('cancel_url', cancelUrl);
-    params.append('locale', 'auto');
-    params.append('payment_method_types[0]', 'card');
-    params.append('phone_number_collection[enabled]', 'true');
-    params.append('billing_address_collection', 'auto');
 
-    // Collect shipping address on Stripe
-    const allowedCountries = [
-      'CA', 'US', 'GB', 'AU', 'NZ', 'IN', 'AE', 'SA', 'QA', 'KW', 'BH', 'OM',
-      'DE', 'FR', 'IE', 'IT', 'ES', 'NL', 'AT', 'BE', 'PT', 'FI', 'CH', 'SG', 'JP'
-    ];
-    allowedCountries.forEach((cc, i) => {
-      params.append(`shipping_address_collection[allowed_countries][${i}]`, cc);
+    // ✅ FIX: New Stripe API (2026+) no longer accepts payment_method_types
+    // Use allowed_payment_method_types or omit to use Dashboard defaults
+    params.append('allowed_payment_method_types[0]', 'card');
+
+    // Collect phone & shipping details
+    params.append('phone_number_collection[enabled]', 'true');
+    const allowedCountries = ['CA', 'US', 'GB', 'AU', 'NZ', 'IN', 'AE', 'DE', 'FR', 'IT', 'ES', 'NL', 'CH', 'SG', 'JP'];
+    allowedCountries.forEach((c, idx) => {
+      params.append(`shipping_address_collection[allowed_countries][${idx}]`, c);
     });
 
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      params.append('customer_email', email);
-    }
+    // Customer email prefill
+    const email =
+      (body.customer && body.customer.email) ||
+      body.email ||
+      '';
+    if (email) params.append('customer_email', String(email).trim());
 
     // Line items
-    cleanItems.forEach((it, i) => {
-      params.append(`line_items[${i}][price_data][currency]`, 'cad');
-      params.append(`line_items[${i}][price_data][product_data][name]`, it.title);
+    cleanItems.forEach((it, idx) => {
+      const metaParts = [];
+      if (it.color) metaParts.push(`Colour: ${it.color}`);
+      if (it.size) metaParts.push(`Size: ${it.size}`);
+      if (it.stamp) metaParts.push(`Monogram: ${it.stamp}`);
 
-      const descParts = [];
-      if (it.color) descParts.push('Colour: ' + it.color);
-      if (it.size) descParts.push('Size: ' + it.size);
-      if (it.stamp) descParts.push('Monogram: ' + it.stamp);
-
-      if (descParts.length) {
-        params.append(`line_items[${i}][price_data][product_data][description]`, descParts.join(' · '));
+      params.append(`line_items[${idx}][price_data][currency]`, 'cad');
+      params.append(`line_items[${idx}][price_data][product_data][name]`, it.title);
+      if (metaParts.length) {
+        params.append(
+          `line_items[${idx}][price_data][product_data][description]`,
+          metaParts.join(' · ')
+        );
       }
-
-      params.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(it.price * 100)));
-      params.append(`line_items[${i}][quantity]`, String(it.qty));
+      params.append(
+        `line_items[${idx}][price_data][unit_amount]`,
+        String(Math.round(it.price * 100))
+      );
+      params.append(`line_items[${idx}][quantity]`, String(it.qty));
     });
 
-    // Shipping option (Free or Flat)
+    // Shipping option
     params.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
-    params.append('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(Math.round(shippingCost * 100)));
-    params.append('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'cad');
     params.append(
       'shipping_options[0][shipping_rate_data][display_name]',
-      shipInfo.isFree
-        ? `Free Shipping — ${shipInfo.label}`
-        : `Standard Shipping — ${shipInfo.label}`
+      shipping === 0 ? `Free Shipping (${label})` : `Standard Shipping (${label})`
     );
-    params.append('shipping_options[0][shipping_rate_data][delivery_estimate][minimum][unit]', 'business_day');
-    params.append('shipping_options[0][shipping_rate_data][delivery_estimate][minimum][value]', String(shipInfo.minD));
-    params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]', 'business_day');
-    params.append('shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]', String(shipInfo.maxD));
-
-    // Metadata for tracking
-    params.append('metadata[source]', 'pado_website');
-    params.append('metadata[customer_name]', `${firstName} ${lastName}`.trim().slice(0, 200));
-    params.append('metadata[phone]', phone.slice(0, 50));
-    params.append('metadata[shipping_country]', country);
-    params.append('metadata[shipping_city]', city.slice(0, 100));
-    params.append('metadata[shipping_postal]', postal.slice(0, 50));
-    params.append('metadata[shipping_address]', addressLine.slice(0, 300));
-    params.append('metadata[subtotal_cad]', subtotal.toFixed(2));
-    params.append('metadata[shipping_cad]', shippingCost.toFixed(2));
-    params.append('metadata[total_cad]', (subtotal + shippingCost).toFixed(2));
     params.append(
-      'metadata[items_summary]',
-      cleanItems
-        .map(
-          it =>
-            `${it.qty}x ${it.title}${it.color ? ' (' + it.color + ')' : ''}${
-              it.size ? ' sz ' + it.size : ''
-            }${it.stamp ? ' [' + it.stamp + ']' : ''}`
-        )
-        .join('; ')
-        .slice(0, 490)
+      'shipping_options[0][shipping_rate_data][fixed_amount][amount]',
+      String(Math.round(shipping * 100))
+    );
+    params.append(
+      'shipping_options[0][shipping_rate_data][fixed_amount][currency]',
+      'cad'
     );
 
+    // Metadata
+    params.append('metadata[subtotal_cad]', subtotal.toFixed(2));
+    params.append('metadata[shipping_cad]', shipping.toFixed(2));
+    params.append('metadata[country]', rawCountry);
+    params.append('metadata[shipping_label]', label);
+
+    // Call Stripe API
     const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
       headers: {
@@ -172,23 +154,22 @@ export default async function handler(req, res) {
       body: params.toString()
     });
 
-    const stripeData = await stripeRes.json().catch(() => ({}));
+    const session = await stripeRes.json();
 
-    if (!stripeRes.ok || !stripeData.url) {
-      const msg =
-        (stripeData.error && stripeData.error.message) ||
-        stripeData.message ||
-        `Stripe error (${stripeRes.status})`;
-      console.error('Stripe API Error:', stripeRes.status, JSON.stringify(stripeData));
-      return res.status(stripeRes.status || 500).json({ error: msg, details: stripeData });
+    if (!stripeRes.ok) {
+      return res.status(stripeRes.status).json({
+        error: session.error?.message || 'Stripe checkout session failed',
+        stripe_error: session.error || null
+      });
     }
 
     return res.status(200).json({
-      url: stripeData.url,
-      id: stripeData.id
+      id: session.id,
+      url: session.url
     });
   } catch (err) {
-    console.error('Checkout handler error:', err);
-    return res.status(500).json({ error: 'Server error: ' + (err.message || 'Unknown') });
+    return res.status(500).json({
+      error: err.message || 'Internal server error'
+    });
   }
 }
