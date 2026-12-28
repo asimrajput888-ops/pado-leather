@@ -49,7 +49,6 @@ input,select,textarea{font:inherit;color:inherit}
 .topbar{background:var(--ink);color:#fff;font-size:12px;padding:8px var(--pad);display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 .topbar b{color:#F5D7A1}
 .topbar a.tel{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.cd span{background:var(--acc);padding:1px 6px;border-radius:5px;font-weight:700;font-size:11px;margin:0 1px}
 @media(max-width:640px){.hide-m{display:none}}
 
 /* Header */
@@ -74,7 +73,7 @@ input,select,textarea{font:inherit;color:inherit}
 .mmenu.on{display:block}
 .mmenu a{display:flex;justify-content:space-between;padding:12px 2px;font-size:15px;font-weight:600;border-bottom:1px solid var(--line2)}
 
-/* HERO — BIG FRONT-AND-CENTER SHOWCASE */
+/* HERO */
 .hero-wrap{padding:clamp(12px,2vw,22px) var(--pad) 0;max-width:var(--max);margin:0 auto}
 .hero-stage{
   position:relative;width:100%;min-height:clamp(380px,64vh,660px);
@@ -374,11 +373,9 @@ input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <div class="topbar">
-  <b>HOLIDAY SALE — 30% OFF SITEWIDE</b>
-  <span class="hide-m">🇨🇦 Proudly Canadian</span>
-  <span class="hide-m">Ships from Saskatoon</span>
+  <b>🇨🇦 Proudly Canadian · Ships from Saskatoon, SK</b>
+  <span class="hide-m">Free Shipping CA$99+ (Canada) · CA$129+ (US & Territories)</span>
   <a class="tel" href="tel:+16393840265">📞 +1 639-384-0265</a>
-  <span class="cd hide-m">Ends in <span id="cdh">10</span><span id="cdm">42</span><span id="cds">19</span></span>
 </div>
 
 <header class="header">
@@ -457,7 +454,7 @@ input,select,textarea{font:inherit;color:inherit}
     </div>
     <div class="fbot">
       <span>© <span id="yr"></span> PADO — Proudly Canadian Brand · Built For More</span>
-      <span>Free Delivery over CA$99 · 15-Day Returns · Lifetime Guarantee</span>
+      <span>Free Delivery over CA$99 (CA) · 15-Day Returns · Lifetime Guarantee</span>
     </div>
   </div>
 </footer>
@@ -510,7 +507,7 @@ async function sbDel(t,q){
 /* ================= CONFIG (CAD BASE, SASKATOON) ================= */
 const CFG = {
   freeAt: 99,
-  flatShip: 12,
+  flatShip: 10,
   maxImg: 8,
   maxW: 450,
   quality: 0.65,
@@ -526,27 +523,51 @@ const CUR = {
   AED:{sym:'AED ',rate:2.68,label:'AED'}, SGD:{sym:'S$',rate:0.98,label:'SGD'}, JPY:{sym:'¥',rate:113,label:'JPY'}, CHF:{sym:'CHF ',rate:0.65,label:'CHF'}
 };
 const C2CUR = {CA:'CAD',US:'USD',GB:'GBP',DE:'EUR',FR:'EUR',IT:'EUR',ES:'EUR',NL:'EUR',IE:'EUR',AT:'EUR',BE:'EUR',PT:'EUR',FI:'EUR',GR:'EUR',LU:'EUR',AU:'AUD',NZ:'AUD',IN:'INR',AE:'AED',SA:'AED',QA:'AED',KW:'AED',BH:'AED',OM:'AED',SG:'SGD',JP:'JPY',CH:'CHF'};
+
 const DEL = {
-  SK:{a:1,b:3,n:'Saskatchewan'}, AB:{a:2,b:4,n:'Alberta'}, MB:{a:2,b:4,n:'Manitoba'},
-  BC:{a:3,b:5,n:'British Columbia'}, ON:{a:3,b:6,n:'Ontario'}, QC:{a:3,b:6,n:'Quebec'},
+  SK:{a:1,b:3,n:'Saskatchewan'}, AB:{a:2,b:5,n:'Alberta'}, MB:{a:2,b:5,n:'Manitoba'},
+  BC:{a:2,b:5,n:'British Columbia'}, ON:{a:4,b:7,n:'Ontario'}, QC:{a:4,b:7,n:'Quebec'},
   NB:{a:4,b:7,n:'New Brunswick'}, NS:{a:4,b:7,n:'Nova Scotia'}, PE:{a:4,b:7,n:'Prince Edward Island'},
   NL:{a:5,b:8,n:'Newfoundland & Labrador'}, YT:{a:5,b:10,n:'Yukon'}, NT:{a:5,b:10,n:'Northwest Territories'},
-  NU:{a:6,b:12,n:'Nunavut'}, CA:{a:2,b:6,n:'Canada'}, US:{a:4,b:8,n:'the United States'},
+  NU:{a:5,b:10,n:'Nunavut'}, CA:{a:3,b:7,n:'Canada'}, US:{a:5,b:8,n:'the United States'},
   GB:{a:7,b:12,n:'the United Kingdom'}, IE:{a:7,b:12,n:'Ireland'}, DE:{a:7,b:12,n:'Germany'},
   FR:{a:7,b:12,n:'France'}, IT:{a:7,b:12,n:'Italy'}, ES:{a:7,b:12,n:'Spain'}, NL:{a:7,b:12,n:'the Netherlands'},
   AT:{a:7,b:12,n:'Austria'}, BE:{a:7,b:12,n:'Belgium'}, PT:{a:7,b:12,n:'Portugal'}, FI:{a:8,b:13,n:'Finland'},
-  CH:{a:7,b:12,n:'Switzerland'}, AU:{a:10,b:15,n:'Australia'}, NZ:{a:10,b:15,n:'New Zealand'},
-  IN:{a:8,b:14,n:'India'}, AE:{a:8,b:14,n:'the UAE'}, SA:{a:8,b:14,n:'Saudi Arabia'}, QA:{a:8,b:14,n:'Qatar'},
-  KW:{a:8,b:14,n:'Kuwait'}, BH:{a:8,b:14,n:'Bahrain'}, OM:{a:8,b:14,n:'Oman'}, SG:{a:9,b:15,n:'Singapore'},
-  JP:{a:8,b:14,n:'Japan'}, def:{a:10,b:16,n:'your country'}
+  CH:{a:7,b:12,n:'Switzerland'}, AU:{a:8,b:15,n:'Australia'}, NZ:{a:8,b:15,n:'New Zealand'},
+  IN:{a:8,b:15,n:'India'}, AE:{a:8,b:15,n:'the UAE'}, SA:{a:8,b:15,n:'Saudi Arabia'}, QA:{a:8,b:15,n:'Qatar'},
+  KW:{a:8,b:15,n:'Kuwait'}, BH:{a:8,b:15,n:'Bahrain'}, OM:{a:8,b:15,n:'Oman'}, SG:{a:8,b:15,n:'Singapore'},
+  JP:{a:8,b:15,n:'Japan'}, def:{a:8,b:15,n:'your country'}
 };
 
 let curCountry='SK', curCur='CAD';
 function money(n){ const c=CUR[curCur]||CUR.CAD, v=Number(n)*c.rate; if(curCur==='INR'||curCur==='JPY') return c.sym+Math.round(v).toLocaleString(); return c.sym+(Math.round(v*100)/100).toFixed(2); }
 function baseMoney(n){ return 'CA$'+Number(n).toFixed(2); }
-function delLine(){ const d=DEL[curCountry]||DEL.def; return '🇨🇦 Proudly Canadian · Ships from '+CFG.shipsFrom+' · '+d.a+'–'+d.b+' business days to '+d.n; }
 
-const K='pado_final_cad_v11_';
+function calcShipping(sub, country){
+  const c = String(country || curCountry || 'SK').toUpperCase();
+  let flat = 30, freeAt = 179, label = 'International';
+  if(c === 'SK'){ flat = 10; freeAt = 99; label = 'Saskatchewan'; }
+  else if(['YT','NT','NU'].includes(c)){ flat = 20; freeAt = 129; label = 'Canadian Territories'; }
+  else if(['AB','MB','BC','ON','QC','NB','NS','PE','NL','CA'].includes(c)){ flat = 13; freeAt = 99; label = 'Canada'; }
+  else if(c === 'US'){ flat = 17; freeAt = 129; label = 'United States'; }
+  else { flat = 30; freeAt = 179; label = 'International'; }
+  const s = Number(sub) || 0;
+  const isFree = s >= freeAt;
+  return { cost: isFree ? 0 : flat, flat, freeAt, label, isFree };
+}
+
+function delLine(country){
+  const c = String(country || curCountry || 'SK').toUpperCase();
+  const d = DEL[c] || DEL.def;
+  const base = '🇨🇦 Proudly Canadian · Ships from '+CFG.shipsFrom+' · '+d.a+'–'+d.b+' business days to '+d.n;
+  const domestic = ['SK','AB','MB','BC','ON','QC','NB','NS','PE','NL','YT','NT','NU','CA','US'];
+  if(!domestic.includes(c)){
+    return base + ' · Customs duties/taxes may apply on delivery';
+  }
+  return base;
+}
+
+const K='pado_final_cad_v12_';
 const store={ get(k,fb){ try{ const v=localStorage.getItem(K+k); return v?JSON.parse(v):fb; }catch(e){ return fb; } }, set(k,v){ try{ localStorage.setItem(K+k,JSON.stringify(v)); return true; }catch(e){ return false; } } };
 
 const SWATCH={'Matte Black':'#1C1C1E','Black':'#1C1C1E','Charcoal':'#3A3A3C','Espresso':'#3B2A21','Cognac':'#8A5A2B','Tan':'#B98B54','Camel':'#C4A176','Cream':'#E8DFCF','Oxblood':'#5A1E1E','Brown':'#6B4428'};
@@ -664,9 +685,11 @@ function renderCart(){
     const p=products.find(x=>x.id===c.id); if(!p) return '';
     return '<div class="citem"><img src="'+imgFor(p,0)+'" alt=""><div><p class="cititle">'+esc(p.title)+'</p><p class="cimeta">'+esc(c.color)+(c.size?' · Size '+esc(c.size):'')+'</p>'+(c.stamp?'<p class="cistamp">Stamped: '+esc(c.stamp)+'</p>':'')+'<div class="ciqty"><button data-act="cart-qty" data-i="'+i+'" data-d="-1">−</button><span>'+c.qty+'</span><button data-act="cart-qty" data-i="'+i+'" data-d="1">+</button></div></div><div class="ciright"><p class="ciprice">'+money(p.price*c.qty)+'</p><button class="cirem" data-act="cart-rem" data-i="'+i+'">Remove</button></div></div>';
   }).join('');
-  const sub=subtotal(), ship=sub>=CFG.freeAt?0:CFG.flatShip;
-  const freeHint = sub<CFG.freeAt ? '<p class="hint" style="color:var(--green);font-weight:700;margin-top:6px">Add '+money(CFG.freeAt-sub)+' more for FREE shipping!</p>' : '';
-  f.innerHTML='<div class="trow"><span>Subtotal</span><span>'+money(sub)+'</span></div><div class="trow"><span>Shipping</span><span>'+(ship===0?'FREE':money(ship))+'</span></div>'+freeHint+'<div class="trow big"><span>Total</span><span>'+money(sub+ship)+'</span></div><a href="#/checkout" class="btn b-dark b-blk" style="margin-top:12px" data-act="close-cart">Checkout</a><p class="hint" style="text-align:center;margin-top:6px">↩️ '+CFG.returnDays+'-Day Returns · 📦 '+delLine()+'</p>';
+  const sub=subtotal();
+  const sh=calcShipping(sub, curCountry);
+  const ship=sh.cost;
+  const freeHint = !sh.isFree ? '<p class="hint" style="color:var(--green);font-weight:700;margin-top:6px">Add '+money(sh.freeAt-sub)+' more for FREE shipping to '+sh.label+'!</p>' : '';
+  f.innerHTML='<div class="trow"><span>Subtotal</span><span>'+money(sub)+'</span></div><div class="trow"><span>Shipping ('+sh.label+')</span><span>'+(ship===0?'FREE':money(ship))+'</span></div>'+freeHint+'<div class="trow big"><span>Total</span><span>'+money(sub+ship)+'</span></div><a href="#/checkout" class="btn b-dark b-blk" style="margin-top:12px" data-act="close-cart">Checkout</a><p class="hint" style="text-align:center;margin-top:6px">↩️ '+CFG.returnDays+'-Day Returns · 📦 '+delLine(curCountry)+'</p>';
 }
 
 function cardHTML(p){
@@ -712,7 +735,7 @@ function viewHome(){
           '</div>'+
         '</div>'+
         '<div class="hero-meta-strip">'+
-          '<div><b>Free Shipping</b><small>On orders over CA$99</small></div>'+
+          '<div><b>Free Shipping</b><small>CA$99+ Canada · CA$129+ US</small></div>'+
           '<div><b>'+CFG.returnDays+'-Day Returns</b><small>Hassle-free</small></div>'+
           '<div><b>Ships from Saskatoon</b><small>1–3 days in SK</small></div>'+
         '</div>'+
@@ -721,13 +744,13 @@ function viewHome(){
   '</div>'+
 
   '<div class="tstrip"><div class="tgrid">'+
-    '<div class="titem"><div class="tico">🚚</div><div>Free Delivery<small>On orders over '+money(CFG.freeAt)+'</small></div></div>'+
+    '<div class="titem"><div class="tico">🚚</div><div>Free Delivery<small>CA$99+ Canada · CA$129+ US</small></div></div>'+
     '<div class="titem"><div class="tico">🛡️</div><div>Lifetime Guarantee<small>Built to last decades</small></div></div>'+
     '<div class="titem"><div class="tico">✒️</div><div>Free Monogram<small>Up to 5 initials debossed</small></div></div>'+
     '<div class="titem"><div class="tico">↩️</div><div>'+CFG.returnDays+'-Day Returns<small>Easy & hassle-free</small></div></div>'+
   '</div></div>'+
 
-  '<div class="dbar">📦 '+delLine()+' · '+CFG.returnDays+'-day returns · 📞 '+CFG.phone+'</div>'+
+  '<div class="dbar">📦 '+delLine('SK')+' · '+CFG.returnDays+'-day returns · 📞 '+CFG.phone+'</div>'+
 
   '<section class="sec"><div class="wrap">'+
     '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px">'+
@@ -796,9 +819,9 @@ function viewHome(){
   '<section class="sec" style="background:var(--cream)"><div class="wrap">'+
     '<div class="center"><span class="eyebrow">Support</span><h2 class="h2">Frequently Asked</h2></div>'+
     '<div class="faq">'+
-      '<details open><summary>What is your shipping & returns policy?</summary><div class="fb">'+delLine()+'. Orders before 2 PM CST ship in 1–2 business days. Free shipping over '+money(CFG.freeAt)+'. '+CFG.returnDays+'-day returns on unworn pieces. Questions? Call '+CFG.phone+'.</div></details>'+
+      '<details open><summary>What is your shipping & returns policy?</summary><div class="fb">'+delLine('SK')+'. Free shipping: CA$99+ within Canada, CA$129+ to US/Territories, CA$179+ International. '+CFG.returnDays+'-day returns on unworn pieces. Questions? Call '+CFG.phone+'.</div></details>'+
       '<details><summary>How does free monogramming work?</summary><div class="fb">Enter up to 5 uppercase letters on product page. Blind-debossed inside wallet or belt loop.</div></details>'+
-      '<details><summary>Where do you ship from?</summary><div class="fb">All orders dispatch from our Saskatoon, Saskatchewan studio. Canada-wide 1–6 business days; USA 4–8 days; International 7–15 days.</div></details>'+
+      '<details><summary>Where do you ship from & customs?</summary><div class="fb">All orders dispatch from our Saskatoon, Saskatchewan studio. Canada-wide 1–7 business days; USA 5–8 days; International 7–15 days. International orders may be subject to customs duties/taxes payable upon delivery.</div></details>'+
       '<details><summary>How can I contact PADO?</summary><div class="fb">Call or text <a href="tel:'+CFG.tel+'" style="text-decoration:underline;font-weight:700">'+CFG.phone+'</a> (Mon–Sat, 9am–6pm CST) or email us via your order confirmation.</div></details>'+
     '</div>'+
   '</div></section>';
@@ -828,7 +851,7 @@ function viewCollection(params){
   if(loadingCloud) content='<div style="text-align:center;padding:48px 0"><p style="font-family:var(--serif);font-size:17px;color:var(--muted)">Loading collection...</p></div>';
   else if(list.length) content='<div class="pgrid">'+list.map(cardHTML).join('')+'</div>';
   else content='<div style="text-align:center;padding:60px 0;background:#FCFBF8;border:1px dashed var(--line);border-radius:18px"><h2 class="h2">New Collection Coming Soon</h2></div>';
-  return '<div class="chead"><h1>'+hd+'</h1><p>'+sb+'</p><p style="font-size:12px;margin-top:8px;color:var(--muted)">📦 '+delLine()+' · Prices in '+curCur+'</p></div>'+
+  return '<div class="chead"><h1>'+hd+'</h1><p>'+sb+'</p><p style="font-size:12px;margin-top:8px;color:var(--muted)">📦 '+delLine(curCountry)+' · Prices in '+curCur+'</p></div>'+
   '<div class="fsticky"><div class="frow">'+
     '<select class="fsel '+(cat!=='All'?'on':'')+'" data-filter="cat">'+o('All',cat,'Category: All')+o('Wallet',cat,'Wallets')+o('Belt',cat,'Belts')+'</select>'+
     '<select class="fsel '+(g!=='All'?'on':'')+'" data-filter="g">'+o('All',g,'Gender: All')+o('Men',g,'Men')+o('Women',g,'Women')+'</select>'+
@@ -864,25 +887,29 @@ function viewProduct(id){
         '<p class="hint">Up to 5 uppercase letters. Debossed inside wallet or belt loop.</p></div>'+
         '<div class="buyrow"><div class="qctrl"><button data-act="pqty" data-d="-1">−</button><span>'+pdp.qty+'</span><button data-act="pqty" data-d="1">+</button></div>'+
         '<button class="btn b-dark" style="flex:1" data-act="add-cart" data-id="'+p.id+'" '+(out?'disabled':'')+'>'+(out?'Sold Out':'Add to Bag')+'</button></div>'+
-        '<div class="pdtrust"><span><i>✓</i> Free shipping over '+money(CFG.freeAt)+'</span><span><i>✓</i> Lifetime warranty</span><span><i>✓</i> '+CFG.returnDays+'-day returns</span></div>'+
-        '<p style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:14px">📦 '+delLine()+' · 📞 '+CFG.phone+'</p>'+
+        '<div class="pdtrust"><span><i>✓</i> Free shipping CA$99+ (CA)</span><span><i>✓</i> Lifetime warranty</span><span><i>✓</i> '+CFG.returnDays+'-day returns</span></div>'+
+        '<p style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:14px">📦 '+delLine(curCountry)+' · 📞 '+CFG.phone+'</p>'+
         '<div class="acc">'+
           '<details open><summary>Leather Details</summary><div class="abody">'+esc(p.leather)+' leather. Edges hand-bevelled, sanded and burnished. Solid brass hardware.</div></details>'+
           '<details><summary>Dimensions & Sizing</summary><div class="abody">'+(p.category==='Belt'?'Sizes measured in inches from buckle to middle hole.':'Slim profile — approx. 105 × 85 × 12 mm folded.')+'</div></details>'+
-          '<details><summary>Shipping & Care</summary><div class="abody"><b>'+delLine()+'</b><br>Orders before 2 PM CST dispatch in 1–2 business days from Saskatoon. Free shipping over '+money(CFG.freeAt)+'. '+CFG.returnDays+'-day returns on unworn pieces.</div></details>'+
+          '<details><summary>Shipping & Care</summary><div class="abody"><b>'+delLine(curCountry)+'</b><br>Orders before 2 PM CST dispatch in 1–2 business days from Saskatoon. Free shipping over CA$99 in Canada. '+CFG.returnDays+'-day returns on unworn pieces. International duties/taxes may apply.</div></details>'+
         '</div></div></div></div>';
 }
 
 function viewCheckout(){
   if(lastOrder) return viewConfirm();
   if(!cart.length) return '<div class="wrap" style="text-align:center;padding:70px 0"><h2 class="h2">Your bag is empty</h2><a href="#/collection" class="btn b-dark b-sm" style="margin-top:12px">Shop Collection</a></div>';
-  const sub=subtotal(), ship=sub>=CFG.freeAt?0:CFG.flatShip;
+  const sub=subtotal();
+  const selectedCountry = (curCountry && DEL[curCountry]) ? curCountry : 'SK';
+  const sh=calcShipping(sub, selectedCountry);
+  const ship=sh.cost;
   let slines='';
   cart.forEach(c=>{
     const p=products.find(x=>x.id===c.id); if(!p) return;
     slines+='<div class="sline"><img src="'+imgFor(p,0)+'" alt=""><div style="flex:1"><p style="font-weight:600">'+esc(p.title)+'</p><p style="color:var(--muted);margin-top:2px">'+esc(c.color)+(c.size?' · Size '+esc(c.size):'')+' · Qty '+c.qty+'</p>'+(c.stamp?'<p style="color:var(--acc);font-weight:700;margin-top:2px">Stamped: '+esc(c.stamp)+'</p>':'')+'</div><span>'+money(p.price*c.qty)+'</span></div>';
   });
-  return '<div class="wrap"><div class="chead" style="text-align:left;padding-left:0;padding-right:0"><h1>Secure Checkout</h1><p>Fast, simple, protected. Pay securely via Square. Questions? Call '+CFG.phone+'</p></div>'+
+  function co(v,lbl){ return '<option value="'+v+'"'+(v===selectedCountry?' selected':'')+'>'+lbl+'</option>'; }
+  return '<div class="wrap"><div class="chead" style="text-align:left;padding-left:0;padding-right:0"><h1>Secure Checkout</h1><p>Fast, simple, protected. Pay securely via Stripe. Questions? Call '+CFG.phone+'</p></div>'+
     '<div class="cgrid2" style="padding-bottom:64px">'+
       '<form data-form="checkout" class="fcard2">'+
         '<h3>Contact</h3><div class="frow2">'+
@@ -891,28 +918,32 @@ function viewCheckout(){
           '<label class="ff"><span>Last Name</span><input id="co-last" required></label>'+
           '<label class="ff wide"><span>Phone</span><input id="co-phone" type="tel"></label>'+
         '</div><h3 style="margin-top:14px">Shipping Address</h3><div class="frow2">'+
-          '<label class="ff wide"><span>Address</span><input id="co-address" required></label>'+
+          '<label class="ff wide"><span>Address</span><input id="co-address" required placeholder="Street address, apartment, etc."></label>'+
           '<label class="ff"><span>City</span><input id="co-city" required></label>'+
-          '<label class="ff"><span>Province / State / Postal</span><input id="co-postal" required></label>'+
-          '<label class="ff wide"><span>Country</span><select id="co-country">'+
-            '<option value="SK">Canada — Saskatchewan</option><option value="AB">Canada — Alberta</option>'+
-            '<option value="MB">Canada — Manitoba</option><option value="BC">Canada — British Columbia</option>'+
-            '<option value="ON">Canada — Ontario</option><option value="QC">Canada — Quebec</option>'+
-            '<option value="NS">Canada — Nova Scotia</option><option value="NB">Canada — New Brunswick</option>'+
-            '<option value="CA">Canada — Other</option><option value="US">United States</option>'+
-            '<option value="GB">United Kingdom</option><option value="AU">Australia</option>'+
-            '<option value="IN">India</option><option value="AE">United Arab Emirates</option>'+
-            '<option value="DE">Germany</option><option value="FR">France</option>'+
-            '<option value="SG">Singapore</option><option value="JP">Japan</option><option value="CH">Switzerland</option>'+
+          '<label class="ff"><span>Province / State / Postal</span><input id="co-postal" required placeholder="SK / Postal code"></label>'+
+          '<label class="ff wide"><span>Country / Region</span><select id="co-country">'+
+            co('SK','Canada — Saskatchewan')+co('AB','Canada — Alberta')+co('MB','Canada — Manitoba')+
+            co('BC','Canada — British Columbia')+co('ON','Canada — Ontario')+co('QC','Canada — Quebec')+
+            co('NS','Canada — Nova Scotia')+co('NB','Canada — New Brunswick')+co('PE','Canada — Prince Edward Island')+
+            co('NL','Canada — Newfoundland & Labrador')+co('YT','Canada — Yukon')+co('NT','Canada — Northwest Territories')+
+            co('NU','Canada — Nunavut')+co('CA','Canada — Other')+
+            co('US','United States')+co('GB','United Kingdom')+co('IE','Ireland')+
+            co('AU','Australia')+co('NZ','New Zealand')+co('IN','India')+
+            co('AE','United Arab Emirates')+co('SA','Saudi Arabia')+co('QA','Qatar')+
+            co('KW','Kuwait')+co('BH','Bahrain')+co('OM','Oman')+
+            co('DE','Germany')+co('FR','France')+co('IT','Italy')+co('ES','Spain')+
+            co('NL','Netherlands')+co('AT','Austria')+co('BE','Belgium')+co('PT','Portugal')+
+            co('FI','Finland')+co('CH','Switzerland')+co('SG','Singapore')+co('JP','Japan')+
           '</select></label></div>'+
-        '<button type="submit" class="btn b-dark b-blk" style="margin-top:8px">Pay Securely · '+money(sub+ship)+' → Square</button>'+
-        '<p class="hint" style="text-align:center;margin-top:8px">You will be redirected to Square\'s secure hosted checkout. Visa, Mastercard, Amex & Apple Pay accepted.</p>'+
+        '<button id="pay-btn" type="submit" class="btn b-dark b-blk" style="margin-top:8px">Pay Securely · <span id="pay-amt">'+money(sub+ship)+'</span> → Stripe</button>'+
+        '<p class="hint" style="text-align:center;margin-top:8px">You will be redirected to Stripe\'s secure checkout. Shipping address & phone number will be confirmed on Stripe. Visa, Mastercard, Amex & Apple Pay accepted.</p>'+
       '</form>'+
       '<aside class="sumcard"><h3 style="font-family:var(--f2);font-size:16px;margin-bottom:10px">Order Summary</h3>'+slines+
-        '<div class="trow" style="margin-top:8px"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+
-        '<div class="trow"><span>Shipping</span><span>'+(ship===0?'FREE':money(ship))+'</span></div>'+
-        '<div class="trow big"><span>Total</span><span>'+money(sub+ship)+'</span></div>'+
-        '<p class="hint" style="margin-top:8px">📦 '+delLine()+'</p>'+
+        '<div class="trow" style="margin-top:8px"><span>Subtotal</span><span id="sum-sub">'+money(sub)+'</span></div>'+
+        '<div class="trow"><span>Shipping (<span id="sum-region">'+esc(sh.label)+'</span>)</span><span id="sum-ship">'+(ship===0?'FREE':money(ship))+'</span></div>'+
+        '<div class="trow big"><span>Total</span><span id="sum-total">'+money(sub+ship)+'</span></div>'+
+        '<p class="hint" id="sum-del" style="margin-top:8px">📦 '+delLine(selectedCountry)+'</p>'+
+        '<p class="hint">🌍 International orders may be subject to customs duties & taxes payable upon delivery.</p>'+
         '<p class="hint">↩️ '+CFG.returnDays+'-day returns · Prices in '+curCur+'</p>'+
         '<p class="hint">📞 Support: <a href="tel:'+CFG.tel+'" style="text-decoration:underline;font-weight:700">'+CFG.phone+'</a></p>'+
       '</aside>'+
@@ -923,8 +954,8 @@ function viewConfirm(){
   return '<div class="wrap" style="text-align:center;max-width:540px;margin:0 auto;padding:64px 0">'+
     '<div style="width:56px;height:56px;border-radius:50%;background:#E8F5E4;color:#2E7D32;display:inline-flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px">✓</div>'+
     '<h1 class="h2">Order Confirmed</h1>'+
-    (o?'<p style="color:var(--muted);margin-bottom:14px">Order <b>'+esc(o.id)+'</b> received. Confirmation sent to '+esc(o.customer.email)+'.</p>':'<p style="color:var(--muted);margin-bottom:14px">Thank you for your order! Payment received via Square. We will dispatch from Saskatoon within 1–2 business days.</p>')+
-    '<p style="font-size:12px;font-weight:600;margin-bottom:20px">📦 '+delLine()+' · 📞 '+CFG.phone+'</p>'+
+    (o?'<p style="color:var(--muted);margin-bottom:14px">Order <b>'+esc(o.id)+'</b> received. Confirmation sent to '+esc(o.customer.email)+'.</p>':'<p style="color:var(--muted);margin-bottom:14px">Thank you for your order! Payment received via Stripe. We will dispatch from Saskatoon within 1–2 business days.</p>')+
+    '<p style="font-size:12px;font-weight:600;margin-bottom:20px">📦 '+delLine(curCountry)+' · 📞 '+CFG.phone+'</p>'+
     '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a href="#/collection" class="btn b-dark b-sm">Continue Shopping</a></div></div>';
 }
 
@@ -967,7 +998,7 @@ function viewAdmin(){
         '<label class="ff"><span>Compare-At Price (CAD, optional)</span><input id="fcmp" type="number" min="0" step="0.01" value="'+(p&&p.compareAt?p.compareAt:'')+'" placeholder="e.g. 129"></label>'+
         '<label class="ff"><span>Stock</span><input id="fstock" type="number" min="0" step="1" value="'+(p?p.stock:10)+'"></label>'+
         '<label class="ff"><span>Leather</span><select id="flea">'+o('Full-Grain',p?p.leather:'Full-Grain','Full-Grain')+o('Vegetable-Tanned',p?p.leather:'Full-Grain','Vegetable-Tanned')+o('Crazy Horse',p?p.leather:'Full-Grain','Crazy Horse')+'</select></label>'+
-        '<label class="ff wide"><span>Badge (optional)</span><input id="fbadge" value="'+(p&&p.badge?esc(p.badge):'')+'" placeholder="SAVE 31% or BUY 2 GET 1 FREE"></label>'+
+        '<label class="ff wide"><span>Badge (optional)</span><input id="fbadge" value="'+(p&&p.badge?esc(p.badge):'')+'" placeholder="SAVE 31% or BESTSELLER"></label>'+
         '<label class="ff wide"><span>Colors (comma separated)</span><input id="fcol" value="'+(p?esc((p.colors||[]).join(', ')):'Matte Black, Brown, Tan')+'"></label>'+
         '<label class="ff wide"><span>Sizes (comma separated — blank for wallets)</span><input id="fsz" value="'+(p?esc((p.sizes||[]).join(', ')):'')+'" placeholder="30, 32, 34, 36, 38, 40"></label>'+
         '<label class="ff wide"><span>Description</span><textarea id="fdesc" rows="3" placeholder="Luxury editorial description...">'+(p?esc(p.desc):'')+'</textarea></label>'+
@@ -987,7 +1018,7 @@ function viewAdmin(){
   }
   else if(adminTab==='orders'){
     if(loadingCloud) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><p style="color:var(--muted)">Loading orders from cloud...</p></div>';
-    else if(!orders.length) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><h3>No orders yet</h3><p style="color:var(--muted);font-size:13px">Square payments are tracked in your Square Dashboard. Local Supabase orders will appear here if logged.</p></div>';
+    else if(!orders.length) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><h3>No orders yet</h3><p style="color:var(--muted);font-size:13px">Stripe payments are tracked in your Stripe Dashboard. Local Supabase orders will appear here if logged.</p></div>';
     else {
       body=orders.map(o=>{
         let items='';
@@ -1123,147 +1154,181 @@ document.addEventListener('click', async function(e){
   if(act==='a-tab'){ adminTab=el.dataset.tab; if(adminTab==='form') editingId=null; render(false); return; }
   if(act==='a-edit'){ editingId=el.dataset.id; adminTab='form'; render(false); return; }
   if(act==='a-cancel'){ editingId=null; adminTab='products'; render(false); return; }
-  if(act==='a-hide'){ const p=products.find(x=>x.id===el.dataset.id); if(!p)return; try{ await sbPatch('products','id=eq.'+encodeURIComponent(p.id),{hidden:!p.hidden}); await loadCloud(); toast(p.hidden?'Product visible':'Product hidden'); }catch(err){ toast('Update failed: '+err.message); } return; }
-  if(act==='a-del'){ const p=products.find(x=>x.id===el.dataset.id); if(!p)return; if(!confirm('Delete "'+p.title+'" from cloud?'))return; try{ await sbDel('products','id=eq.'+encodeURIComponent(p.id)); await loadCloud(); toast('Deleted'); }catch(err){ toast('Delete failed: '+err.message); } return; }
-  if(act==='reload-cloud'){ await loadCloud(); toast('Cloud refreshed'); return; }
-  if(act==='save-prod'){ await saveProduct(el.dataset.id||null); return; }
-  if(act==='save-hero'){
-    const inp=$('#herofile'); if(!inp||!inp.files[0]){ toast('Select a photo'); return; }
-    const data=await readFile(inp.files[0],1400,0.78); if(!data){ toast('Invalid image'); return; }
-    try{ const res=await sbPatch('settings','id=eq.1',{hero_img:data}); if(!res||!res.length) await sbPost('settings',{id:1,hero_img:data},'return=representation'); settings.heroImg=data; render(false); toast('Hero photo saved to cloud'); }catch(err){ toast('Hero save failed: '+err.message); }
+  if(act==='a-hide'){
+    const p=products.find(x=>x.id===el.dataset.id);
+    if(!p)return;
+    try{
+      await sbPatch('products','id=eq.'+encodeURIComponent(p.id),{hidden:!p.hidden});
+      await loadCloud();
+      toast(p.hidden?'Product visible':'Product hidden');
+    }catch(err){ toast('Failed: '+err.message); }
     return;
   }
-  if(act==='clear-hero'){ try{ await sbPatch('settings','id=eq.1',{hero_img:null}); settings.heroImg=null; render(false); toast('Hero removed'); }catch(err){ toast('Failed: '+err.message); } return; }
-  if(act==='o-toggle'){ const o=orders.find(x=>x.id===el.dataset.id); if(!o)return; const ns=o.status==='New'?'Fulfilled':'New'; try{ await sbPatch('orders','order_id=eq.'+encodeURIComponent(o.id),{status:ns}); await loadCloud(); toast('Order marked '+ns); }catch(err){ toast('Failed: '+err.message); } return; }
-});
-
-/* Secret 5-tap on PADO logo opens Admin */
-let logoTaps=0, logoTimer=null;
-document.addEventListener('click', function(e){
-  const logo=e.target.closest('#secret-logo');
-  if(!logo) return;
-  logoTaps++;
-  clearTimeout(logoTimer);
-  logoTimer=setTimeout(()=>{ logoTaps=0; }, 1600);
-  if(logoTaps>=5){
-    logoTaps=0;
-    location.hash='#/admin';
-    toast('Admin Access');
+  if(act==='a-del'){
+    const p=products.find(x=>x.id===el.dataset.id);
+    if(!p || !confirm('Delete "'+p.title+'" permanently?')) return;
+    try{
+      await sbDel('products','id=eq.'+encodeURIComponent(p.id));
+      await loadCloud();
+      toast('Product deleted');
+    }catch(err){ toast('Delete failed: '+err.message); }
+    return;
+  }
+  if(act==='save-prod'){
+    await saveProduct(el.dataset.id||null);
+    return;
+  }
+  if(act==='save-hero'){
+    const fi=$('#herofile');
+    if(!fi||!fi.files||!fi.files.length){ toast('Select a hero image first'); return; }
+    toast('Uploading hero...');
+    const dataUrl=await readFile(fi.files[0],1400,0.72);
+    if(!dataUrl){ toast('Image read failed'); return; }
+    try{
+      await sbPatch('settings','id=eq.1',{hero_img:dataUrl});
+      settings.heroImg=dataUrl;
+      render(false);
+      toast('Hero photo updated');
+    }catch(err){ toast('Hero save failed: '+err.message); }
+    return;
+  }
+  if(act==='clear-hero'){
+    try{
+      await sbPatch('settings','id=eq.1',{hero_img:null});
+      settings.heroImg=null;
+      render(false);
+      toast('Hero photo removed');
+    }catch(err){ toast('Failed: '+err.message); }
+    return;
+  }
+  if(act==='reload-cloud'){ await loadCloud(); toast('Refreshed'); return; }
+  if(act==='o-toggle'){
+    const id=el.dataset.id;
+    const o=orders.find(x=>x.id===id);
+    if(!o||!o.dbId) return;
+    const next=o.status==='New'?'Fulfilled':'New';
+    try{
+      await sbPatch('orders','id=eq.'+encodeURIComponent(o.dbId),{status:next});
+      await loadCloud();
+      toast('Order marked '+next);
+    }catch(err){ toast('Failed: '+err.message); }
+    return;
   }
 });
 
-document.addEventListener('input', function(e){
-  if(e.target.id==='stampin'){ const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5); if(v!==e.target.value) e.target.value=v; pdp.stamp=v; }
-});
-document.addEventListener('change', function(e){
-  const f=e.target.closest('[data-filter]'); if(f) setFilter(f.dataset.filter,f.value);
-  if(e.target.id==='cursel'){ curCur=e.target.value; store.set('cur',curCur); store.set('curManual',true); renderCart(); render(false); toast('Currency: '+curCur); }
-});
-
+/* ================= FORM SUBMIT (CHECKOUT + NEWS) ================= */
 document.addEventListener('submit', async function(e){
-  const form=e.target.closest('[data-form]'); if(!form) return;
+  const form=e.target.closest('form[data-form]');
+  if(!form) return;
   e.preventDefault();
+  const type=form.dataset.form;
 
-  if(form.dataset.form==='news'){ form.reset(); toast('Welcome to PADO'); return; }
+  if(type==='news'){
+    toast('Thank you for subscribing!');
+    form.reset();
+    return;
+  }
 
-  if(form.dataset.form==='checkout'){
-    if(!cart.length){ toast('Your bag is empty'); return; }
+  if(type==='checkout'){
+    const btn=$('#pay-btn') || form.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled=true; btn.textContent='Redirecting to Stripe...'; }
+
+    const country = ($('#co-country') && $('#co-country').value) ? $('#co-country').value : 'SK';
+    curCountry = country;
+    const sub=subtotal();
+    const sh=calcShipping(sub, country);
+    const ship=sh.cost;
+    const total=sub+ship;
+
+    const payload={
+      email:($('#co-email')?$('#co-email').value.trim():''),
+      firstName:($('#co-first')?$('#co-first').value.trim():''),
+      lastName:($('#co-last')?$('#co-last').value.trim():''),
+      phone:($('#co-phone')?$('#co-phone').value.trim():''),
+      address:($('#co-address')?$('#co-address').value.trim():''),
+      city:($('#co-city')?$('#co-city').value.trim():''),
+      postal:($('#co-postal')?$('#co-postal').value.trim():''),
+      country:country,
+      customer:{
+        email:($('#co-email')?$('#co-email').value.trim():''),
+        firstName:($('#co-first')?$('#co-first').value.trim():''),
+        lastName:($('#co-last')?$('#co-last').value.trim():''),
+        phone:($('#co-phone')?$('#co-phone').value.trim():''),
+        name:[($('#co-first')?$('#co-first').value.trim():''),($('#co-last')?$('#co-last').value.trim():'')].filter(Boolean).join(' ')
+      },
+      currency:'CAD',
+      subtotal:sub,
+      shipping:ship,
+      total:total,
+      items:cart.map(c=>{
+        const p=products.find(x=>x.id===c.id);
+        return {
+          id:c.id,
+          title:p?p.title:'Item',
+          price:p?p.price:0,
+          qty:c.qty,
+          color:c.color||'',
+          size:c.size||'',
+          stamp:c.stamp||''
+        };
+      })
+    };
 
     try{
-      toast('Redirecting to secure Square checkout...');
-
-      const r = await fetch('/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: cart.map(c => {
-            const p = products.find(x => x.id === c.id);
-            return {
-              title: p ? p.title : 'PADO Item',
-              price: p ? p.price : 0,
-              qty: c.qty,
-              color: c.color,
-              size: c.size,
-              stamp: c.stamp
-            };
-          }),
-          customer: {
-            name: $('#co-first').value + ' ' + $('#co-last').value,
-            email: $('#co-email').value,
-            phone: $('#co-phone').value
-          },
-          address: {
-            line: $('#co-address').value,
-            city: $('#co-city').value,
-            postal: $('#co-postal').value,
-            country: $('#co-country').value
-          }
-        })
+      const resp=await fetch('/api/checkout',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload)
       });
-
-      const data = await r.json();
-
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        console.error('Square checkout error:', data);
-        toast('Payment error: ' + (data.message || data.error || 'Square config issue'));
+      const data=await resp.json().catch(()=>({}));
+      if(!resp.ok || !data.url){
+        throw new Error(data.error || data.details || ('Checkout error ('+resp.status+')'));
       }
-    } catch(err){
+      window.location.href=data.url;
+    }catch(err){
       console.error(err);
-      toast('Payment connection failed. Check /api/checkout');
+      toast('Payment error: '+err.message);
+      if(btn){ btn.disabled=false; btn.innerHTML='Pay Securely · '+money(total)+' → Stripe'; }
     }
   }
 });
 
-function guessCur(){
-  const manual=store.get('curManual',false);
-  if(manual){ const c=store.get('cur','CAD'); if(CUR[c]){ curCur=c; curCountry=store.get('country','SK'); return; } }
-  const lang=navigator.language||'en-CA';
-  const code=(lang.split('-')[1]||'CA').toUpperCase();
-  curCountry=(code==='CA')?'SK':code; curCur=C2CUR[code]||'CAD';
-}
-function injectCurSelect(){
-  const act=document.querySelector('.hact'); if(!act||document.getElementById('cursel')) return;
-  const s=document.createElement('select'); s.id='cursel'; s.title='Currency';
-  s.style.cssText='height:32px;border-radius:999px;border:1px solid #E1DBD0;background:#FCFBF8;font-family:inherit;font-size:11px;font-weight:700;padding:0 8px;cursor:pointer;color:#3A3733;outline:none';
-  Object.keys(CUR).forEach(function(k){ const o=document.createElement('option'); o.value=k; o.textContent=CUR[k].label; s.appendChild(o); });
-  s.value=curCur; act.insertBefore(s, act.firstChild);
-}
-function startCD(){
-  let t=10*3600+42*60+19;
-  setInterval(function(){
-    t=t<=0?24*3600:t-1;
-    const h=String(Math.floor(t/3600)).padStart(2,'0'), m=String(Math.floor((t%3600)/60)).padStart(2,'0'), s=String(t%60).padStart(2,'0');
-    if($('#cdh'))$('#cdh').textContent=h; if($('#cdm'))$('#cdm').textContent=m; if($('#cds'))$('#cds').textContent=s;
-  },1000);
-}
-function detectCountry(){
-  if(store.get('curManual',false)) return;
-  try{ fetch('https://ipwho.is/').then(r=>r.json()).then(d=>{
-    if(d&&d.success&&d.country_code){
-      const cc=d.country_code, rc=d.region_code;
-      curCountry=(cc==='CA'&&rc&&DEL[rc])?rc:cc;
-      curCur=C2CUR[cc]||'CAD';
-      store.set('country',curCountry); store.set('cur',curCur);
-      const s=document.getElementById('cursel'); if(s) s.value=curCur;
-      renderCart(); render(false);
-    }
-  }).catch(()=>{}); }catch(e){}
-}
-function loadRates(){
-  try{ fetch('https://open.er-api.com/v6/latest/CAD').then(r=>r.json()).then(d=>{
-    if(d&&d.rates){ Object.keys(CUR).forEach(k=>{ if(d.rates[k]) CUR[k].rate=d.rates[k]; }); renderCart(); render(false); }
-  }).catch(()=>{}); }catch(e){}
-}
+/* ================= INIT ================= */
+window.addEventListener('hashchange', ()=>render(true));
+document.addEventListener('input', function(e){
+  if(e.target && e.target.id==='stampin'){
+    pdp.stamp=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);
+  }
+});
+document.addEventListener('change', function(e){
+  if(e.target && e.target.id==='co-country'){
+    curCountry = e.target.value;
+    const sub = subtotal();
+    const sh = calcShipping(sub, curCountry);
+    const ship = sh.cost;
+    const elSub=$('#sum-sub'); if(elSub) elSub.textContent=money(sub);
+    const elReg=$('#sum-region'); if(elReg) elReg.textContent=sh.label;
+    const elShip=$('#sum-ship'); if(elShip) elShip.textContent=ship===0?'FREE':money(ship);
+    const elTot=$('#sum-total'); if(elTot) elTot.textContent=money(sub+ship);
+    const elPay=$('#pay-amt'); if(elPay) elPay.textContent=money(sub+ship);
+    const elDel=$('#sum-del'); if(elDel) elDel.textContent='📦 '+delLine(curCountry);
+    const payBtn=$('#pay-btn'); if(payBtn && !payBtn.disabled) payBtn.innerHTML='Pay Securely · '+money(sub+ship)+' → Stripe';
+    renderCart();
+    return;
+  }
+  const sel=e.target.closest('select[data-filter]');
+  if(sel){ setFilter(sel.dataset.filter, sel.value); }
+});
 
 (function init(){
-  const sc=store.get('cart',null); cart=Array.isArray(sc)?sc:[];
-  guessCur();
-  if($('#yr')) $('#yr').textContent=new Date().getFullYear();
-  injectCurSelect(); startCD();
-  window.addEventListener('hashchange', ()=>render());
-  renderCart(); render(); loadCloud(); detectCountry(); loadRates();
+  const yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
+  try{
+    const saved=localStorage.getItem(K+'cart');
+    if(saved) cart=JSON.parse(saved)||[];
+  }catch(e){ cart=[]; }
+  renderCart();
+  render(false);
+  loadCloud();
 })();
 </script>
 </body>
