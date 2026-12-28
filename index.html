@@ -573,7 +573,7 @@ const store={ get(k,fb){ try{ const v=localStorage.getItem(K+k); return v?JSON.p
 const SWATCH={'Matte Black':'#1C1C1E','Black':'#1C1C1E','Charcoal':'#3A3A3C','Espresso':'#3B2A21','Cognac':'#8A5A2B','Tan':'#B98B54','Camel':'#C4A176','Cream':'#E8DFCF','Oxblood':'#5A1E1E','Brown':'#6B4428'};
 const LEATHER={'Matte Black':{hi:'#4A4642',mid:'#262321',dark:'#111010',st:'#8C8275',bg:'#F2F1EF'},'Black':{hi:'#4A4642',mid:'#262321',dark:'#111010',st:'#8C8275',bg:'#F2F1EF'},'Brown':{hi:'#8B5A32',mid:'#5A3820',dark:'#2A1A10',st:'#D4A877',bg:'#F4EFE8'},'Espresso':{hi:'#6B4C3A',mid:'#4A3326',dark:'#2B1D15',st:'#C9A98C',bg:'#F3EEE9'},'Tan':{hi:'#D0A672',mid:'#B98B54',dark:'#8A6238',st:'#FFF3E0',bg:'#F5F0E8'},'Cognac':{hi:'#B0673D',mid:'#8A5A2B',dark:'#5A3820',st:'#E2B48B',bg:'#F4EEE7'},'Camel':{hi:'#DEC29E',mid:'#C4A176',dark:'#9B7B54',st:'#FFF8EE',bg:'#F6F1E9'},'Cream':{hi:'#FAF6EE',mid:'#E8DFCF',dark:'#C9BBA3',st:'#B8A78C',bg:'#F7F4EE'},'Oxblood':{hi:'#8A3232',mid:'#5A1E1E',dark:'#2A0E0E',st:'#D18B8B',bg:'#F4EEEE'}};
 
-let products=[], orders=[], settings={heroImg:null}, cart=[];
+let products=[], orders=[], settings={heroImg:null, catMenWallet:null, catWomenWallet:null, catMenBelt:null, catWomenBelt:null, craftImg:null}, cart=[];
 let pdp={id:null,color:'',size:null,qty:1,stamp:'',img:0}, lastOrder=null, adminTab='products', editingId=null;
 let loadingCloud=true, cloudError='', adminAuthed=false;
 
