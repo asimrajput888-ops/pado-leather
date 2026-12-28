@@ -368,6 +368,8 @@ input,select,textarea{font:inherit;color:inherit}
 #toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,10px);background:rgba(15,15,16,.94);color:#fff;padding:10px 18px;border-radius:var(--pill);font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){#toast{bottom:24px}}
+.site-img-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.site-img-box img{max-width:100%;height:120px;object-fit:cover;border-radius:9px;border:1px solid var(--line);margin-top:8px}
 </style>
 </head>
 <body>
@@ -593,14 +595,13 @@ async function loadCloud(){
   try{
     const [pr,or,st] = await Promise.all([ sbGet('products','select=*&order=created_at.desc'), sbGet('orders','select=*&order=created_at.desc'), sbGet('settings','select=*&id=eq.1') ]);
     products=(pr||[]).map(fromProdRow); orders=(or||[]).map(fromOrderRow);
-    settings.heroImg=(st&&st[0]&&st[0].hero_img)?st[0].hero_img:null;
     const s0=(st&&st[0])?st[0]:{};
-settings.heroImg=s0.hero_img||null;
-settings.catMenWallet=s0.cat_men_wallet||null;
-settings.catWomenWallet=s0.cat_women_wallet||null;
-settings.catMenBelt=s0.cat_men_belt||null;
-settings.catWomenBelt=s0.cat_women_belt||null;
-settings.craftImg=s0.craft_img||null;
+    settings.heroImg=s0.hero_img||null;
+    settings.catMenWallet=s0.cat_men_wallet||null;
+    settings.catWomenWallet=s0.cat_women_wallet||null;
+    settings.catMenBelt=s0.cat_men_belt||null;
+    settings.catWomenBelt=s0.cat_women_belt||null;
+    settings.craftImg=s0.craft_img||null;
   }catch(err){ console.error(err); cloudError=err.message||'Cloud connection failed'; }
   loadingCloud=false; render(false);
 }
@@ -764,10 +765,10 @@ function viewHome(){
     '<div><span class="eyebrow">Shop by Category</span><h2 class="h2" style="margin:0">Curated Leather Essentials</h2></div>'+
     '<a href="#/collection" class="btn b-gh b-sm">View All →</a></div>'+
     '<div class="cgrid">'+
-      '<a class="ccard" href="#/collection?cat=Wallet&g=Men"><img src="'+prodSVG({id:'c1',category:'Wallet',colors:['Matte Black']},0)+'" alt=""><div class="cinfo"><div><b>Men\'s Wallets</b><span>Minimalist & bifold</span></div></div></a>'+
-      '<a class="ccard" href="#/collection?cat=Wallet&g=Women"><img src="'+prodSVG({id:'c2',category:'Wallet',colors:['Cream']},0)+'" alt=""><div class="cinfo"><div><b>Women\'s Wallets</b><span>Compact & card holders</span></div></div></a>'+
-      '<a class="ccard" href="#/collection?cat=Belt&g=Men"><img src="'+prodSVG({id:'c3',category:'Belt',colors:['Brown']},0)+'" alt=""><div class="cinfo"><div><b>Men\'s Belts</b><span>Dress & everyday</span></div></div></a>'+
-      '<a class="ccard" href="#/collection?cat=Belt&g=Women"><img src="'+prodSVG({id:'c4',category:'Belt',colors:['Tan']},0)+'" alt=""><div class="cinfo"><div><b>Women\'s Belts</b><span>Waist & skinny</span></div></div></a>'+
+      '<a class="ccard" href="#/collection?cat=Wallet&g=Men"><img src="'+(settings.catMenWallet || prodSVG({id:'c1',category:'Wallet',colors:['Matte Black']},0))+'" alt=""><div class="cinfo"><div><b>Men\'s Wallets</b><span>Minimalist & bifold</span></div></div></a>'+
+      '<a class="ccard" href="#/collection?cat=Wallet&g=Women"><img src="'+(settings.catWomenWallet || prodSVG({id:'c2',category:'Wallet',colors:['Cream']},0))+'" alt=""><div class="cinfo"><div><b>Women\'s Wallets</b><span>Compact & card holders</span></div></div></a>'+
+      '<a class="ccard" href="#/collection?cat=Belt&g=Men"><img src="'+(settings.catMenBelt || prodSVG({id:'c3',category:'Belt',colors:['Brown']},0))+'" alt=""><div class="cinfo"><div><b>Men\'s Belts</b><span>Dress & everyday</span></div></div></a>'+
+      '<a class="ccard" href="#/collection?cat=Belt&g=Women"><img src="'+(settings.catWomenBelt || prodSVG({id:'c4',category:'Belt',colors:['Tan']},0))+'" alt=""><div class="cinfo"><div><b>Women\'s Belts</b><span>Waist & skinny</span></div></div></a>'+
     '</div>'+
   '</div></section>'+
 
@@ -812,7 +813,7 @@ function viewHome(){
   '</div></section>'+
 
   '<section class="sec" id="craft" style="background:var(--cream)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center">'+
-    '<div style="border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh2)"><img src="'+prodSVG({id:'craft',category:'Belt',colors:['Brown']},1)+'" style="width:100%;height:100%;object-fit:cover" alt=""></div>'+
+    '<div style="border-radius:24px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh2)"><img src="'+(settings.craftImg || prodSVG({id:'craft',category:'Belt',colors:['Brown']},1))+'" style="width:100%;height:100%;object-fit:cover" alt=""></div>'+
     '<div><span class="eyebrow">The Leather Craft</span><h2 class="h2">Full-Grain.<br>Nothing Less.</h2>'+
     '<p class="sub" style="margin-bottom:18px">We cut full-grain hides by hand — the top layer where fibres are tightest. Proudly Canadian craftsmanship shipped from Saskatoon, SK.</p>'+
     '<ul style="border-top:1px solid var(--line)">'+
@@ -1017,11 +1018,20 @@ function viewAdmin(){
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn b-dark b-sm" data-act="save-prod" data-id="'+(p?p.id:'')+'">'+(p?'Save Changes':'Add Product')+'</button><button type="button" class="btn b-gh b-sm" data-act="a-cancel">Cancel</button></div></form>';
   }
   else if(adminTab==='hero'){
-    body='<div class="afcard"><h3 style="font-family:var(--f2);font-size:19px;margin-bottom:8px">Front Page Hero Photo (Big Banner)</h3>'+
-      '<p style="font-size:13px;color:var(--muted);margin-bottom:14px">Upload a wide landscape photo for the main hero showcase. Saved to cloud for all visitors.</p>'+
-      (settings.heroImg?'<div style="margin-bottom:12px"><img src="'+settings.heroImg+'" style="max-width:420px;border-radius:14px;border:1px solid var(--line)"></div>':'')+
-      '<label class="ff"><span>Upload Hero Image</span><input id="herofile" type="file" accept="image/*"></label>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn b-dark b-sm" data-act="save-hero">Save Hero Photo</button>'+(settings.heroImg?'<button type="button" class="btn b-gh b-sm" data-act="clear-hero">Remove Photo</button>':'')+'</div></div>';
+    const imgBox=(label, id, val, col)=>'<div class="site-img-box"><label class="ff" style="margin:0"><span>'+label+'</span><input id="'+id+'" type="file" accept="image/*"></label>'+(val?'<img src="'+val+'" alt=""><button type="button" class="mpill del" style="margin-top:6px" data-act="clear-site-img" data-col="'+col+'">Remove</button>':'')+'</div>';
+    body='<div class="afcard"><h3 style="font-family:var(--f2);font-size:19px;margin-bottom:8px">Website Photos & Banners</h3>'+
+      '<p style="font-size:13px;color:var(--muted);margin-bottom:14px">Yahan se website ki Hero Banner, 4 Category Cards aur The Craft section ki photos change karein. Save karne par sab visitors ko dikhengi.</p>'+
+      '<div class="frow2">'+
+        '<div class="ff wide">'+imgBox('Hero Banner (Main Top Image)','herofile',settings.heroImg,'hero_img')+'</div>'+
+        '<div class="ff">'+imgBox("Men's Wallets Card",'cat_mw_file',settings.catMenWallet,'cat_men_wallet')+'</div>'+
+        '<div class="ff">'+imgBox("Women's Wallets Card",'cat_ww_file',settings.catWomenWallet,'cat_women_wallet')+'</div>'+
+        '<div class="ff">'+imgBox("Men's Belts Card",'cat_mb_file',settings.catMenBelt,'cat_men_belt')+'</div>'+
+        '<div class="ff">'+imgBox("Women's Belts Card",'cat_wb_file',settings.catWomenBelt,'cat_women_belt')+'</div>'+
+        '<div class="ff wide">'+imgBox('The Craft Section Photo','craft_file',settings.craftImg,'craft_img')+'</div>'+
+      '</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+
+        '<button type="button" class="btn b-dark b-sm" data-act="save-site-imgs">Save All Photos</button>'+
+      '</div></div>';
   }
   else if(adminTab==='orders'){
     if(loadingCloud) body='<div class="fcard2" style="text-align:center;padding:44px 18px"><p style="color:var(--muted)">Loading orders from cloud...</p></div>';
@@ -1030,7 +1040,7 @@ function viewAdmin(){
       body=orders.map(o=>{
         let items='';
         o.items.forEach(it=>{
-          items+='<div class="oli"><div><p>'+esc(it.title)+'</p><p style="color:var(--muted);font-size:11px">'+esc(it.color)+(it.size?' · Size '+esc(it.size):'')+' · Qty '+it.qty+'</p>'+(it.stamp?'<p style="color:var(--acc);font-weight:700;font-size:11px">Stamped: '+esc(it.stamp)+'</p>':'')+'</div><span>'+baseMoney(it.price*it.qty)+'</span></div>';
+          items+='<div class="oli"><div><p>'+esc(it.title)+'</p><p style="color:var(--muted);font-size:11px">'+esc(it.color||'')+(it.size?' · Size '+esc(it.size):'')+' · Qty '+it.qty+'</p>'+(it.stamp?'<p style="color:var(--acc);font-weight:700;font-size:11px">Stamped: '+esc(it.stamp)+'</p>':'')+'</div><span>'+baseMoney(it.price*it.qty)+'</span></div>';
         });
         return '<div class="obox"><div class="otop"><div><strong>'+esc(o.id)+'</strong> <span style="color:var(--muted);font-size:12px;margin-left:8px">'+new Date(o.date).toLocaleString()+'</span></div><div style="display:flex;gap:8px;align-items:center"><span class="pillst live">'+esc(o.status)+'</span><button class="mpill" data-act="o-toggle" data-id="'+o.id+'">Mark '+(o.status==='New'?'Fulfilled':'New')+'</button></div></div><div class="ocols"><div><h5>Customer</h5><p style="font-size:13px">'+esc(o.customer.name)+'</p><p style="font-size:12px;color:var(--muted)">'+esc(o.customer.email)+'</p><p style="font-size:12px;color:var(--muted)">'+esc(o.customer.phone||'—')+'</p></div><div><h5>Shipping Address</h5><p style="font-size:13px">'+esc(o.address.line)+'</p><p style="font-size:13px">'+esc(o.address.city)+', '+esc(o.address.postal)+'</p><p style="font-size:13px">'+esc(o.address.country)+'</p><p style="font-size:11px;color:var(--muted);margin-top:4px">Currency: '+esc(o.currency||'CAD')+'</p></div><div><h5>Items & Stamping</h5>'+items+'<div class="trow big"><span>Total (CAD)</span><span>'+baseMoney(o.total)+'</span></div></div></div></div>';
       }).join('');
@@ -1040,305 +1050,429 @@ function viewAdmin(){
     '<div class="seg">'+
       '<button class="'+(adminTab==='products'?'on':'')+'" data-act="a-tab" data-tab="products">Products ('+products.length+')</button>'+
       '<button class="'+(adminTab==='form'?'on':'')+'" data-act="a-tab" data-tab="form">+ New</button>'+
-      '<button class="'+(adminTab==='hero'?'on':'')+'" data-act="a-tab" data-tab="hero">Hero Photo</button>'+
+      '<button class="'+(adminTab==='hero'?'on':'')+'" data-act="a-tab" data-tab="hero">Website Photos</button>'+
       '<button class="'+(adminTab==='orders'?'on':'')+'" data-act="a-tab" data-tab="orders">Orders ('+orders.length+')</button>'+
     '</div></div>'+
-    '<div style="padding-bottom:64px">'+body+
-      '<div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><a href="#/" class="btn b-gh b-sm">← View Store</a><button class="btn b-gh b-sm" data-act="reload-cloud">Refresh from Cloud</button><button class="btn b-gh b-sm" data-act="adm-logout">Logout Admin</button></div>'+
-    '</div></div>';
+    '<div style="padding-bottom:64px">'+body+'</div></div>';
 }
 
-function readFile(file,maxW,q){
-  maxW=maxW||CFG.maxW; q=q||CFG.quality;
-  return new Promise(res=>{
-    if(!file||!file.type||file.type.indexOf('image/')!==0) return res(null);
-    const fr=new FileReader();
-    fr.onload=e=>{
-      const im=new Image();
-      im.onload=()=>{
-        try{
-          let w=im.width,h=im.height;
-          if(w>maxW){ h=Math.round(h*maxW/w); w=maxW; }
-          const c=document.createElement('canvas'); c.width=w; c.height=h;
-          c.getContext('2d').drawImage(im,0,0,w,h);
-          res(c.toDataURL('image/jpeg',q));
-        }catch(err){ res(null); }
+/* ================= IMAGE COMPRESSION & UPLOAD ================= */
+function compressFile(file, maxW, quality){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
       };
-      im.onerror=()=>res(null);
-      im.src=e.target.result;
+      img.onerror = ()=>reject(new Error('Invalid image'));
+      img.src = e.target.result;
     };
-    fr.onerror=()=>res(null);
-    fr.readAsDataURL(file);
+    reader.onerror = ()=>reject(new Error('File read error'));
+    reader.readAsDataURL(file);
   });
 }
 
+async function saveSiteImages(){
+  try{
+    const map=[
+      ['herofile','hero_img',1400,0.74,'heroImg'],
+      ['cat_mw_file','cat_men_wallet',900,0.72,'catMenWallet'],
+      ['cat_ww_file','cat_women_wallet',900,0.72,'catWomenWallet'],
+      ['cat_mb_file','cat_men_belt',900,0.72,'catMenBelt'],
+      ['cat_wb_file','cat_women_belt',900,0.72,'catWomenBelt'],
+      ['craft_file','craft_img',1000,0.72,'craftImg']
+    ];
+    const payload={};
+    for(const [id,col,maxW,q] of map){
+      const inp=document.getElementById(id);
+      if(inp && inp.files && inp.files[0]){
+        toast('Processing image...');
+        payload[col]=await compressFile(inp.files[0], maxW, q);
+      }
+    }
+    if(!Object.keys(payload).length){ toast('Pehle koi photo select karein'); return; }
+    toast('Saving photos...');
+    const res = await sbPatch('settings','id=eq.1', payload);
+    if(!res || !res.length){
+      await sbPost('settings', Object.assign({id:1}, payload));
+    }
+    map.forEach(([id,col,maxW,q,key])=>{
+      if(payload[col]) settings[key]=payload[col];
+    });
+    toast('Photos saved!');
+    render(false);
+  }catch(e){
+    console.error(e);
+    toast('Error: '+e.message);
+  }
+}
+
+async function clearSiteImage(col){
+  if(!confirm('Remove this photo?')) return;
+  try{
+    const patch={}; patch[col]=null;
+    await sbPatch('settings','id=eq.1', patch);
+    const map={hero_img:'heroImg',cat_men_wallet:'catMenWallet',cat_women_wallet:'catWomenWallet',cat_men_belt:'catMenBelt',cat_women_belt:'catWomenBelt',craft_img:'craftImg'};
+    if(map[col]) settings[map[col]]=null;
+    toast('Photo removed');
+    render(false);
+  }catch(e){ toast('Error: '+e.message); }
+}
+
+/* ================= PRODUCT SAVE ================= */
 async function saveProduct(id){
-  const title=$('#ftitle').value.trim();
-  if(!title){ toast('Title required'); return; }
-  const data={
-    title:title, category:$('#fcat').value, gender:$('#fgen').value,
-    price:Number($('#fprice').value)||0, compareAt:Number($('#fcmp').value)||null,
-    stock:Number($('#fstock').value)||0, leather:$('#flea').value,
-    badge:$('#fbadge').value.trim(),
-    colors:$('#fcol').value.split(',').map(s=>s.trim()).filter(Boolean),
-    sizes:$('#fsz').value.split(',').map(s=>s.trim()).filter(Boolean).map(Number),
-    desc:$('#fdesc').value.trim(), bestseller:$('#fbest').checked,
-    hidden:false, imgs:[]
-  };
-  const existing=id?products.find(x=>x.id===id):null;
-  if(existing){ data.imgs=existing.imgs||[]; data.hidden=existing.hidden||false; }
-  const fi=$('#fimgs');
-  if(fi&&fi.files&&fi.files.length){
-    const arr=[]; const files=Array.prototype.slice.call(fi.files,0,CFG.maxImg);
-    for(let i=0;i<files.length;i++){ const r=await readFile(files[i]); if(r) arr.push(r); }
-    if(arr.length) data.imgs=arr;
-  }else if($('#fclear')&&$('#fclear').checked){ data.imgs=[]; }
   try{
-    toast('Saving to cloud...');
-    const row=toProdRow(data);
-    if(id){ await sbPatch('products','id=eq.'+encodeURIComponent(id),row); toast('Product updated in cloud'); }
-    else{ await sbPost('products',row,'return=representation'); toast('Product added to cloud'); }
-    editingId=null; adminTab='products'; await loadCloud();
-  }catch(err){ console.error(err); toast('Cloud save failed: '+err.message); }
-}
+    const title=$('#ftitle').value.trim();
+    const category=$('#fcat').value;
+    const gender=$('#fgen').value;
+    const price=Number($('#fprice').value);
+    const compareAt=$('#fcmp').value?Number($('#fcmp').value):null;
+    const stock=Number($('#fstock').value)||0;
+    const leather=$('#flea').value;
+    const badge=$('#fbadge').value.trim();
+    const colors=$('#fcol').value.split(',').map(x=>x.trim()).filter(Boolean);
+    const sizes=$('#fsz').value.split(',').map(x=>Number(x.trim())).filter(x=>!isNaN(x)&&x>0);
+    const desc=$('#fdesc').value.trim();
+    const bestseller=$('#fbest')?$('#fbest').checked:false;
+    const clear=$('#fclear')?$('#fclear').checked:false;
 
-function setFilter(k,v){
-  const raw=location.hash.slice(1)||'/collection';
-  const parts=raw.split('?'); const path=parts[0], qs=parts[1]||'';
-  const pr=new URLSearchParams(qs);
-  const def={cat:'All',g:'All',l:'All',price:'all',sort:'featured'};
-  if(v===def[k]) pr.delete(k); else pr.set(k,v);
-  const q=pr.toString(); location.hash='#'+path+(q?'?'+q:'');
-}
-function updateNav(raw){
-  $$('#nav a').forEach(a=>{ const t=a.getAttribute('data-nav'); if(!t)return; a.classList.toggle('on', t===raw||(t!=='/'&&t.indexOf('?')<0&&raw.split('?')[0]===t)); });
-  $$('.mitem').forEach(m=>{ const t=m.getAttribute('data-tab'); if(t) m.classList.toggle('on', raw===t); });
-}
-function render(scroll){
-  if(scroll===undefined) scroll=true;
-  const raw=location.hash.slice(1)||'/';
-  const parts=raw.split('?'); const path=parts[0], qs=parts[1]||'';
-  const params=new URLSearchParams(qs);
-  const app=$('#app'); if(!app) return;
+    let imgs=[];
+    const existing = id ? products.find(x=>x.id===id) : null;
+    if(existing && !clear && existing.imgs) imgs=existing.imgs.slice();
 
-  if(path==='/order-success' || path==='/checkout-success'){
-    cart=[]; store.set('cart',[]); renderCart();
+    const files=$('#fimgs')?$('#fimgs').files:[];
+    for(let i=0;i<files.length && imgs.length<CFG.maxImg;i++){
+      toast('Uploading photo '+(i+1)+'...');
+      const data=await compressFile(files[i], 700, 0.7);
+      imgs.push(data);
+    }
+
+    const row={
+      title, category, gender, price,
+      compare_at: compareAt,
+      stock, leather, badge, colors, sizes,
+      description: desc,
+      bestseller, hidden: existing?existing.hidden:false,
+      imgs
+    };
+
+    toast('Saving product...');
+    if(id){
+      await sbPatch('products','id=eq.'+id, row);
+      toast('Product updated');
+    }else{
+      await sbPost('products', row);
+      toast('Product added');
+    }
+    await loadCloud();
+    adminTab='products'; editingId=null; render(false);
+  }catch(e){
+    console.error(e);
+    toast('Error: '+e.message);
   }
-  if(path!=='/checkout') lastOrder=null;
-
-  try{
-    if(path==='/') app.innerHTML=viewHome();
-    else if(path==='/collection') app.innerHTML=viewCollection(params);
-    else if(path.indexOf('/product/')===0) app.innerHTML=viewProduct(path.split('/')[2]);
-    else if(path==='/checkout') app.innerHTML=viewCheckout();
-    else if(path==='/order-success' || path==='/checkout-success') app.innerHTML=viewConfirm();
-    else if(path==='/admin') app.innerHTML=viewAdmin();
-    else app.innerHTML=viewHome();
-  }catch(err){
-    console.error(err);
-    app.innerHTML='<div class="wrap" style="text-align:center;padding:60px 0"><h2 class="h2">Something went wrong</h2><p style="color:var(--muted);margin:8px 0 16px">'+esc(err.message)+'</p><a href="#/" class="btn b-dark b-sm">Go Home</a></div>';
-  }
-  updateNav(raw); if(scroll) window.scrollTo(0,0); renderCart();
 }
 
-document.addEventListener('click', async function(e){
-  const el=e.target.closest('[data-act]');
-  if(!el) return;
-  const act=el.dataset.act;
+/* ================= ROUTER & RENDER ================= */
+let logoTaps=0, logoTimer=null;
+
+function parseHash(){
+  const raw=location.hash.replace(/^#/,'')||'/';
+  const [path, qs]=raw.split('?');
+  return { path: path||'/', params: new URLSearchParams(qs||'') };
+}
+
+function render(scrollTop=true){
+  const {path, params}=parseHash();
+  const app=$('#app');
+  if(!app) return;
+
+  let html='';
+  if(path==='/') html=viewHome();
+  else if(path==='/collection') html=viewCollection(params);
+  else if(path.startsWith('/product/')) html=viewProduct(path.split('/')[2]);
+  else if(path==='/checkout') html=viewCheckout();
+  else if(path==='/admin') html=viewAdmin();
+  else html=viewHome();
+
+  app.innerHTML=html;
+
+  // update nav active state
+  $$('.nav a[data-nav]').forEach(a=>{
+    a.classList.toggle('on', a.getAttribute('href')==='#'+ (path==='/'?'/':path + (params.toString()?'?'+params.toString():'')));
+  });
+  $$('.mitem[data-tab]').forEach(a=>{
+    a.classList.toggle('on', a.getAttribute('data-tab')===path + (params.toString()?'?'+params.toString():''));
+  });
+
+  renderCart();
+  if(scrollTop) window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ================= EVENT DELEGATION ================= */
+document.addEventListener('click', async (e)=>{
+  const btn=e.target.closest('[data-act]');
+  if(!btn) return;
+  const act=btn.dataset.act;
+
+  if(act==='toggle-menu'){ $('#mmenu').classList.toggle('on'); return; }
   if(act==='open-cart'){ openCart(); return; }
   if(act==='close-cart'){ closeCart(); return; }
-  if(act==='toggle-menu'){ $('#mmenu').classList.toggle('on'); return; }
-  if(act==='adm-login'){ const v=$('#adm-pass').value; if(v===ADMIN_PASS){ adminAuthed=true; render(false); toast('Welcome Admin'); } else toast('Wrong password'); return; }
-  if(act==='adm-logout'){ adminAuthed=false; render(false); toast('Logged out'); return; }
-  if(act==='quick-add'){ const p=products.find(x=>x.id===el.dataset.id); if(!p)return; addToCart(p.id,{size:p.sizes&&p.sizes.length?p.sizes[0]:'',color:p.colors&&p.colors[0]}); return; }
-  if(act==='pcolor'){ pdp.color=el.dataset.c; render(false); return; }
-  if(act==='psize'){ pdp.size=el.dataset.s; render(false); return; }
-  if(act==='gal'){ pdp.img=Number(el.dataset.i); const p=products.find(x=>x.id===pdp.id); const im=$('#pmainimg'); if(im&&p) im.src=imgFor(p,pdp.img); $$('.pthumb').forEach((t,i)=>t.classList.toggle('on',i===pdp.img)); return; }
-  if(act==='pqty'){ pdp.qty=Math.max(1,Math.min(10,pdp.qty+Number(el.dataset.d))); render(false); return; }
-  if(act==='add-cart'){ const p=products.find(x=>x.id===el.dataset.id); if(!p)return; if(p.sizes&&p.sizes.length&&!pdp.size){ toast('Select a size'); return; } addToCart(p.id,{size:pdp.size,color:pdp.color,stamp:pdp.stamp,qty:pdp.qty}); return; }
-  if(act==='cart-qty'){ const i=Number(el.dataset.i),d=Number(el.dataset.d); if(!cart[i])return; cart[i].qty=Math.max(1,cart[i].qty+d); store.set('cart',cart); renderCart(); if(location.hash.indexOf('#/checkout')===0) render(false); return; }
-  if(act==='cart-rem'){ cart.splice(Number(el.dataset.i),1); store.set('cart',cart); renderCart(); if(location.hash.indexOf('#/checkout')===0) render(false); return; }
-  if(act==='a-tab'){ adminTab=el.dataset.tab; if(adminTab==='form') editingId=null; render(false); return; }
-  if(act==='a-edit'){ editingId=el.dataset.id; adminTab='form'; render(false); return; }
-  if(act==='a-cancel'){ editingId=null; adminTab='products'; render(false); return; }
+
+  if(act==='quick-add'){
+    const id=btn.dataset.id;
+    addToCart(id,{qty:1});
+    return;
+  }
+  if(act==='cart-qty'){
+    const i=Number(btn.dataset.i), d=Number(btn.dataset.d);
+    if(cart[i]){
+      cart[i].qty=Math.max(1, cart[i].qty+d);
+      store.set('cart',cart); renderCart();
+    }
+    return;
+  }
+  if(act==='cart-rem'){
+    const i=Number(btn.dataset.i);
+    cart.splice(i,1);
+    store.set('cart',cart); renderCart();
+    return;
+  }
+  if(act==='pcolor'){
+    pdp.color=btn.dataset.c;
+    render(false);
+    return;
+  }
+  if(act==='psize'){
+    pdp.size=btn.dataset.s;
+    render(false);
+    return;
+  }
+  if(act==='pqty'){
+    const d=Number(btn.dataset.d);
+    pdp.qty=Math.max(1, pdp.qty+d);
+    render(false);
+    return;
+  }
+  if(act==='gal'){
+    pdp.img=Number(btn.dataset.i);
+    render(false);
+    return;
+  }
+  if(act==='add-cart'){
+    const id=btn.dataset.id;
+    const p=products.find(x=>x.id===id);
+    if(p && p.sizes && p.sizes.length && !pdp.size){
+      toast('Please select a size'); return;
+    }
+    addToCart(id,{color:pdp.color,size:pdp.size,stamp:pdp.stamp,qty:pdp.qty});
+    return;
+  }
+
+  /* Admin actions */
+  if(act==='adm-login'){
+    const pass=$('#adm-pass')?$('#adm-pass').value:'';
+    if(pass===ADMIN_PASS){ adminAuthed=true; render(false); toast('Welcome Admin'); }
+    else toast('Wrong password');
+    return;
+  }
+  if(act==='a-tab'){
+    adminTab=btn.dataset.tab;
+    if(adminTab!=='form') editingId=null;
+    render(false);
+    return;
+  }
+  if(act==='a-edit'){
+    editingId=btn.dataset.id;
+    adminTab='form';
+    render(false);
+    return;
+  }
+  if(act==='a-cancel'){
+    editingId=null;
+    adminTab='products';
+    render(false);
+    return;
+  }
   if(act==='a-hide'){
-    const p=products.find(x=>x.id===el.dataset.id);
-    if(!p)return;
+    const id=btn.dataset.id;
+    const p=products.find(x=>x.id===id);
+    if(!p) return;
     try{
-      await sbPatch('products','id=eq.'+encodeURIComponent(p.id),{hidden:!p.hidden});
-      await loadCloud();
-      toast(p.hidden?'Product visible':'Product hidden');
-    }catch(err){ toast('Failed: '+err.message); }
+      await sbPatch('products','id=eq.'+id,{hidden:!p.hidden});
+      p.hidden=!p.hidden;
+      toast(p.hidden?'Product hidden':'Product live');
+      render(false);
+    }catch(err){ toast('Error: '+err.message); }
     return;
   }
   if(act==='a-del'){
-    const p=products.find(x=>x.id===el.dataset.id);
-    if(!p || !confirm('Delete "'+p.title+'" permanently?')) return;
+    const id=btn.dataset.id;
+    if(!confirm('Delete this product permanently?')) return;
     try{
-      await sbDel('products','id=eq.'+encodeURIComponent(p.id));
-      await loadCloud();
+      await sbDel('products','id=eq.'+id);
+      products=products.filter(x=>x.id!==id);
       toast('Product deleted');
-    }catch(err){ toast('Delete failed: '+err.message); }
+      render(false);
+    }catch(err){ toast('Error: '+err.message); }
     return;
   }
   if(act==='save-prod'){
-    await saveProduct(el.dataset.id||null);
+    await saveProduct(btn.dataset.id||null);
     return;
   }
-  if(act==='save-hero'){
-    const fi=$('#herofile');
-    if(!fi||!fi.files||!fi.files.length){ toast('Select a hero image first'); return; }
-    toast('Uploading hero...');
-    const dataUrl=await readFile(fi.files[0],1400,0.72);
-    if(!dataUrl){ toast('Image read failed'); return; }
-    try{
-      await sbPatch('settings','id=eq.1',{hero_img:dataUrl});
-      settings.heroImg=dataUrl;
-      render(false);
-      toast('Hero photo updated');
-    }catch(err){ toast('Hero save failed: '+err.message); }
+  if(act==='save-site-imgs' || act==='save-hero'){
+    await saveSiteImages();
     return;
   }
-  if(act==='clear-hero'){
-    try{
-      await sbPatch('settings','id=eq.1',{hero_img:null});
-      settings.heroImg=null;
-      render(false);
-      toast('Hero photo removed');
-    }catch(err){ toast('Failed: '+err.message); }
+  if(act==='clear-site-img'){
+    await clearSiteImage(btn.dataset.col);
     return;
   }
-  if(act==='reload-cloud'){ await loadCloud(); toast('Refreshed'); return; }
   if(act==='o-toggle'){
-    const id=el.dataset.id;
-    const o=orders.find(x=>x.id===id);
-    if(!o||!o.dbId) return;
+    const oid=btn.dataset.id;
+    const o=orders.find(x=>x.id===oid);
+    if(!o) return;
     const next=o.status==='New'?'Fulfilled':'New';
     try{
-      await sbPatch('orders','id=eq.'+encodeURIComponent(o.dbId),{status:next});
-      await loadCloud();
+      await sbPatch('orders','id=eq.'+o.dbId,{status:next});
+      o.status=next;
       toast('Order marked '+next);
-    }catch(err){ toast('Failed: '+err.message); }
+      render(false);
+    }catch(err){ toast('Error: '+err.message); }
     return;
   }
 });
 
-/* ================= FORM SUBMIT (CHECKOUT + NEWS) ================= */
-document.addEventListener('submit', async function(e){
-  const form=e.target.closest('form[data-form]');
+/* Filters */
+document.addEventListener('change', (e)=>{
+  const sel=e.target.closest('[data-filter]');
+  if(sel){
+    const key=sel.dataset.filter;
+    const val=sel.value;
+    const {path, params}=parseHash();
+    if(val==='All'||val==='all'||(key==='sort'&&val==='featured')) params.delete(key);
+    else params.set(key, val);
+    location.hash='#/collection'+(params.toString()?'?'+params.toString():'');
+    return;
+  }
+  if(e.target && e.target.id==='co-country'){
+    const c=e.target.value;
+    curCountry=c;
+    curCur=C2CUR[c]||'CAD';
+    const sub=subtotal();
+    const sh=calcShipping(sub, c);
+    const ship=sh.cost;
+    if($('#sum-region')) $('#sum-region').textContent=sh.label;
+    if($('#sum-ship')) $('#sum-ship').textContent=ship===0?'FREE':money(ship);
+    if($('#sum-total')) $('#sum-total').textContent=money(sub+ship);
+    if($('#pay-amt')) $('#pay-amt').textContent=money(sub+ship);
+    if($('#sum-del')) $('#sum-del').textContent='📦 '+delLine(c);
+  }
+});
+
+document.addEventListener('input', (e)=>{
+  if(e.target && e.target.id==='stampin'){
+    const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);
+    e.target.value=v;
+    pdp.stamp=v;
+  }
+});
+
+/* Forms */
+document.addEventListener('submit', async (e)=>{
+  const form=e.target.closest('[data-form]');
   if(!form) return;
   e.preventDefault();
   const type=form.dataset.form;
 
   if(type==='news'){
-    toast('Thank you for subscribing!');
     form.reset();
+    toast('Subscribed!');
     return;
   }
 
   if(type==='checkout'){
-    const btn=$('#pay-btn') || form.querySelector('button[type="submit"]');
-    if(btn){ btn.disabled=true; btn.textContent='Redirecting to Stripe...'; }
+    const btn=$('#pay-btn');
+    try{
+      const email=$('#co-email').value.trim();
+      const first=$('#co-first').value.trim();
+      const last=$('#co-last').value.trim();
+      const phone=$('#co-phone').value.trim();
+      const address=$('#co-address').value.trim();
+      const city=$('#co-city').value.trim();
+      const postal=$('#co-postal').value.trim();
+      const country=$('#co-country').value;
 
-    const country = ($('#co-country') && $('#co-country').value) ? $('#co-country').value : 'SK';
-    curCountry = country;
-    const sub=subtotal();
-    const sh=calcShipping(sub, country);
-    const ship=sh.cost;
-    const total=sub+ship;
-
-    const payload={
-      email:($('#co-email')?$('#co-email').value.trim():''),
-      firstName:($('#co-first')?$('#co-first').value.trim():''),
-      lastName:($('#co-last')?$('#co-last').value.trim():''),
-      phone:($('#co-phone')?$('#co-phone').value.trim():''),
-      address:($('#co-address')?$('#co-address').value.trim():''),
-      city:($('#co-city')?$('#co-city').value.trim():''),
-      postal:($('#co-postal')?$('#co-postal').value.trim():''),
-      country:country,
-      customer:{
-        email:($('#co-email')?$('#co-email').value.trim():''),
-        firstName:($('#co-first')?$('#co-first').value.trim():''),
-        lastName:($('#co-last')?$('#co-last').value.trim():''),
-        phone:($('#co-phone')?$('#co-phone').value.trim():''),
-        name:[($('#co-first')?$('#co-first').value.trim():''),($('#co-last')?$('#co-last').value.trim():'')].filter(Boolean).join(' ')
-      },
-      currency:'CAD',
-      subtotal:sub,
-      shipping:ship,
-      total:total,
-      items:cart.map(c=>{
+      const items=cart.map(c=>{
         const p=products.find(x=>x.id===c.id);
         return {
-          id:c.id,
-          title:p?p.title:'Item',
-          price:p?p.price:0,
-          qty:c.qty,
-          color:c.color||'',
-          size:c.size||'',
-          stamp:c.stamp||''
+          id: c.id,
+          title: p?p.title:'Item',
+          price: p?p.price:0,
+          qty: c.qty,
+          color: c.color||'',
+          size: c.size||'',
+          stamp: c.stamp||''
         };
-      })
-    };
-
-    try{
-      const resp=await fetch('/api/checkout',{
+      });
+      if(!items.length){ toast('Cart is empty'); return; }
+      if(btn){ btn.disabled=true; btn.textContent='Redirecting to Stripe...'; }
+      const res=await fetch('/api/checkout',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(payload)
+        body:JSON.stringify({
+          items,
+          customer:{name:(first+' '+last).trim(),email,phone},
+          address:{line:address,city,postal,country},
+          country,
+          currency:curCur
+        })
       });
-      const data=await resp.json().catch(()=>({}));
-      if(!resp.ok || !data.url){
-        throw new Error(data.error || data.details || ('Checkout error ('+resp.status+')'));
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok || !data.url){
+        throw new Error(data.error||('Checkout error ('+res.status+')'));
       }
       window.location.href=data.url;
     }catch(err){
       console.error(err);
-      toast('Payment error: '+err.message);
-      if(btn){ btn.disabled=false; btn.innerHTML='Pay Securely · '+money(total)+' → Stripe'; }
+      toast(err.message||'Checkout failed');
+      if(btn){ btn.disabled=false; btn.innerHTML='Pay Securely · <span id="pay-amt">'+money(subtotal()+calcShipping(subtotal(),curCountry).cost)+'</span> → Stripe'; }
+    }
+    return;
+  }
+});
+
+/* Secret logo 5 clicks -> admin */
+document.addEventListener('click', (e)=>{
+  if(e.target && e.target.id==='secret-logo'){
+    logoTaps++;
+    clearTimeout(logoTimer);
+    logoTimer=setTimeout(()=>{ logoTaps=0; }, 1200);
+    if(logoTaps>=5){
+      logoTaps=0;
+      location.hash='#/admin';
     }
   }
 });
 
-/* ================= INIT ================= */
-window.addEventListener('hashchange', ()=>render(true));
-document.addEventListener('input', function(e){
-  if(e.target && e.target.id==='stampin'){
-    pdp.stamp=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);
-  }
-});
-document.addEventListener('change', function(e){
-  if(e.target && e.target.id==='co-country'){
-    curCountry = e.target.value;
-    const sub = subtotal();
-    const sh = calcShipping(sub, curCountry);
-    const ship = sh.cost;
-    const elSub=$('#sum-sub'); if(elSub) elSub.textContent=money(sub);
-    const elReg=$('#sum-region'); if(elReg) elReg.textContent=sh.label;
-    const elShip=$('#sum-ship'); if(elShip) elShip.textContent=ship===0?'FREE':money(ship);
-    const elTot=$('#sum-total'); if(elTot) elTot.textContent=money(sub+ship);
-    const elPay=$('#pay-amt'); if(elPay) elPay.textContent=money(sub+ship);
-    const elDel=$('#sum-del'); if(elDel) elDel.textContent='📦 '+delLine(curCountry);
-    const payBtn=$('#pay-btn'); if(payBtn && !payBtn.disabled) payBtn.innerHTML='Pay Securely · '+money(sub+ship)+' → Stripe';
-    renderCart();
-    return;
-  }
-  const sel=e.target.closest('select[data-filter]');
-  if(sel){ setFilter(sel.dataset.filter, sel.value); }
+window.addEventListener('hashchange', ()=>{
+  $('#mmenu')?.classList.remove('on');
+  render(true);
 });
 
-(function init(){
+/* Init */
+document.addEventListener('DOMContentLoaded', ()=>{
   const yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
-  try{
-    const saved=localStorage.getItem(K+'cart');
-    if(saved) cart=JSON.parse(saved)||[];
-  }catch(e){ cart=[]; }
-  renderCart();
-  render(false);
+  cart=store.get('cart',[])||[];
   loadCloud();
-})();
+});
 </script>
 </body>
 </html>
-<link rel="stylesheet" href="/pado-upgrade.css">
-<script src="/pado-upgrade.js"></script>
