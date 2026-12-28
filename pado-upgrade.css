@@ -1,118 +1,33 @@
-/* PADO upgrade layer. index.html ke main script ke BAAD load hota hai. */
-(() => {
-const EMAIL = 'padoleather@gmail.com';
-const MAX = 10;
-/* Sirf sachi values bharein; khali row site par nahi dikhti. */
-const SPECS = {
-  Wallet: { 'Leather thickness':'', 'Card capacity':'', 'RFID protection':'' },
-  Belt:   { 'Leather thickness':'', 'Width':'', 'Buckle':'Solid brass' }
-};
-const clean = v => v.toUpperCase().replace(/[^A-Z ]/g,'').slice(0,MAX);
-const finishName = f => f === 'gold' ? 'Gold foil' : 'Blind deboss';
-const mail = `<a class="mail" href="mailto:${EMAIL}">${EMAIL}</a>`;
+:root{--bg:#FAF9F7;--cream:#EFE9DF;--soft:#F0ECE6;--ink:#141414;--acc:#8B6238;--gold:#8B6238;--gold-soft:#D8BC8E;--r:6px;--serif:'Inter',sans-serif;--f2:'Inter',sans-serif;
+--display:'Cormorant Garamond',Georgia,serif;--sh2:0 14px 34px rgba(20,20,20,.1)}
+.h2,.hero-copy h1,.chead h1,.ptitle{font-family:var(--display);font-weight:600;letter-spacing:-.005em}
+.h2{font-size:clamp(32px,4.6vw,52px)}.hero-copy h1{font-size:clamp(42px,6.4vw,82px);line-height:.98}.ptitle{font-size:clamp(34px,4vw,48px);line-height:1.05}
+.sub,.pddesc{font-size:15px;line-height:1.75}.pddesc::first-letter{all:unset}
+.eyebrow,.hero-tag{display:none}.psub{font-style:normal}
+.sec{padding:clamp(56px,8vw,112px) 0}
+.btn,.hero-pill-btn,.pquick,.ff input,.ff select,.stamp{border-radius:3px}
+.hero-stage,.ppanel,.pmain,.fcard2,.sumcard{border-radius:var(--r)}
+.ppanel{background:none;border:0;box-shadow:none;padding:0}
+.pcard{background:none;border:0}.pcard:hover{transform:none;box-shadow:none}
+.pmedia{border-radius:var(--r)}.pmedia img{transition:opacity .4s,transform .7s}.pcard:hover .pmedia img{transform:scale(1.05)}
+.pinfo{padding:12px 2px}.pstars{display:none}
+.topbar a.mail{color:#fff;text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-lineKey = l => [l.id,l.size||'-',l.color||'-',l.stamp||'-',l.finish||'-'].join('|');
+.mono{border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;background:#fff}
+.mono>label{display:flex;gap:9px;align-items:center;font-weight:700;font-size:13px}
+.mono-body{margin-top:14px}
+.mono-prev{height:112px;margin-top:10px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;padding:0 10px;overflow:hidden}
+.mono-prev span{font:600 clamp(22px,6vw,32px) var(--display);letter-spacing:.2em;white-space:nowrap}
+.mono-prev .blind{color:rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.28)}
+.mono-prev .gold{background:linear-gradient(110deg,#9b7534,#f8e7b0 45%,#b8903f 70%,#ecd48f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono .swrow{margin-top:10px}
 
-addToCart = (id, o = {}) => {
-  const p = products.find(x => x.id === id);
-  if (!p || p.stock <= 0) return toast('Sold out');
-  const stamp = clean(o.stamp || '').trim();
-  const line = { id, size: o.size ?? p.sizes?.[0] ?? '', color: o.color || p.colors?.[0] || '',
-    stamp, finish: stamp ? (pdp.finish || 'blind') : '', qty: o.qty || 1 };
-  const ex = cart.find(c => lineKey(c) === lineKey(line));
-  ex ? ex.qty += line.qty : cart.push(line);
-  store.set('cart', cart); renderCart(); openCart(); toast('Added to bag');
-};
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:13px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:14px}
+.specs dt{color:var(--muted)}.specs dd{font-weight:600}
 
-const baseCart = renderCart;
-renderCart = () => {
-  baseCart();
-  document.querySelectorAll('#cbody .citem').forEach((row,i) => {
-    const s = row.querySelector('.cistamp');
-    if (s && cart[i]?.finish) s.textContent += ' · ' + finishName(cart[i].finish);
-  });
-  const have = cart.map(c => products.find(p => p.id === c.id)?.category);
-  const want = have.includes('Belt') ? 'Wallet' : 'Belt';
-  if (!cart.length || have.includes(want)) return;
-  const u = products.find(p => p.category === want && !p.hidden && p.stock > 0);
-  if (u) $('#cbody').insertAdjacentHTML('beforeend',
-    `<div class="upsell"><span>Pair with a matching ${want.toLowerCase()}<br><b>${esc(u.title)}</b> ${money(u.price)}</span><a class="btn b-out b-sm" href="#/product/${u.id}" data-act="close-cart">View</a></div>`);
-};
-
-function preview() {
-  const el = $('#mprev'); if (!el) return;
-  const p = products.find(x => x.id === pdp.id);
-  const c = p?.colors?.indexOf(pdp.color) ?? 0;
-  const t = toneOf(p, Math.max(0,c));
-  el.style.background = `linear-gradient(135deg,${t.hi},${t.mid} 55%,${t.dark})`;
-  el.firstElementChild.textContent = pdp.stamp || 'YOUR NAME';
-  el.firstElementChild.className = pdp.finish === 'gold' ? 'gold' : 'blind';
-}
-
-function builder() {
-  const opt = $('#stampin')?.closest('.opt'); if (!opt) return;
-  const on = pdp.mono || !!pdp.stamp, f = pdp.finish || 'blind';
-  opt.outerHTML = `<div class="mono"><label><input type="checkbox" id="mon" ${on?'checked':''}>Add custom name stamping (free)</label>
-  <div class="mono-body" ${on?'':'hidden'}>
-    <input id="pname" class="stamp" maxlength="${MAX}" placeholder="Name or initials" aria-label="Name or initials" value="${esc(pdp.stamp)}">
-    <div class="swrow">${['blind','gold'].map(k=>`<button type="button" class="swbtn ${k===f?'on':''}" data-finish="${k}" aria-pressed="${k===f}">${finishName(k)}</button>`).join('')}</div>
-    <div class="mono-prev" id="mprev"><span></span></div>
-    <p class="hint">Up to ${MAX} letters. Preview is an illustration; final placement and tone vary with the leather.</p>
-  </div></div>`;
-  preview();
-}
-
-function enhance() {
-  const path = (location.hash.slice(1) || '/').split('?')[0];
-  if (path === '/') {
-    document.querySelectorAll('#app .press, #reviews').forEach(e => e.remove());
-    document.querySelectorAll('.hero-glass')[1]?.remove();
-    $('.tstrip')?.insertAdjacentHTML('afterend', `<section class="sec"><div class="wrap gift"><div class="gbox" role="img" aria-label="Matte black PADO gift box on kraft paper"><div>PADO</div></div>
-      <div><h2 class="h2">Ready to give</h2><p class="sub">PADO's matte black and kraft gift box, with the recipient's name stamped on the leather.</p><p style="margin-top:20px"><a class="btn b-dark" href="#/collection">Shop gifts</a></p></div></div></section>`);
-  }
-  if (path.startsWith('/product/')) {
-    builder();
-    const p = products.find(x => x.id === pdp.id); if (!p) return;
-    const rows = [['Leather',p.leather], ...Object.entries(SPECS[p.category]||{}).filter(r=>r[1]),
-      ['Ships to','Canada and USA'], ['Packaging','PADO gift box']];
-    $('.buyrow')?.insertAdjacentHTML('beforebegin', '<dl class="specs">'+rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>');
-    document.querySelector('.ppanel .pstars')?.remove();
-  }
-  if (path === '/checkout') $('.chead p')?.insertAdjacentHTML('beforeend', ' or email '+mail);
-}
-
-const baseRender = render;
-render = s => { baseRender(s); enhance(); };
-
-document.addEventListener('input', e => {
-  if (e.target.id !== 'pname') return;
-  pdp.stamp = e.target.value = clean(e.target.value); preview();
-});
-document.addEventListener('change', e => {
-  if (e.target.id !== 'mon') return;
-  pdp.mono = e.target.checked;
-  if (!pdp.mono) { pdp.stamp = ''; $('#pname').value = ''; }
-  $('.mono-body').hidden = !pdp.mono; preview();
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-finish]'); if (!b) return;
-  pdp.finish = b.dataset.finish;
-  document.querySelectorAll('[data-finish]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
-  preview();
-});
-
-/* Finish ko checkout request mein shamil karta hai */
-const baseFetch = window.fetch.bind(window);
-window.fetch = (url, o) => {
-  if (url === '/api/checkout') {
-    const body = JSON.parse(o.body);
-    body.items.forEach((it,i) => it.finish = cart[i]?.finish || '');
-    o = { ...o, body: JSON.stringify(body) };
-  }
-  return baseFetch(url, o);
-};
-
-$('.topbar')?.insertAdjacentHTML('beforeend', mail);
-$('.footer .nform')?.insertAdjacentHTML('beforebegin', `<p style="margin:8px 0">✉️ <a href="mailto:${EMAIL}" style="text-decoration:underline">${EMAIL}</a></p>`);
-render(false);
-})();
+.gift{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center}
+.gbox{aspect-ratio:4/3;background:#C3A37A;display:flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.gbox div{width:62%;aspect-ratio:3/2;background:#161616;box-shadow:0 26px 34px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#D8BC8E;font:600 clamp(22px,4vw,34px) var(--display);letter-spacing:.4em;text-indent:.4em}
+.upsell{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0;padding:12px;background:var(--cream);border-radius:var(--r);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
