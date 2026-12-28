@@ -35,8 +35,8 @@ export default async function handler(req, res) {
     const origin = `https://${host}`;
     add('mode', 'payment');
     add('success_url', `${origin}/#/order-success?session_id={CHECKOUT_SESSION_ID}`);
-    add('cancel_url', `${origin}/#/checkout`);
-    add('payment_method_types[0]', 'card');
+    add('cancel_url', `${origin}/#/checkout`)
+  
     add('phone_number_collection[enabled]', true);
     COUNTRIES.forEach((c, i) => add(`shipping_address_collection[allowed_countries][${i}]`, c));
 
